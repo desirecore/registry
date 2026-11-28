@@ -55,7 +55,7 @@
   "provenance": {
     "content": {
       "kind": "package",
-      "url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.1.tgz",
+      "url": "https://www.npmjs.com/package/@upstash/context7-mcp",
       "ref": "4.9.1",
       "sha256": "35b00e3a3b72628141f8e74325750063ce19b12339c2907a18ca77011c96ab61",
       "path": "package"
