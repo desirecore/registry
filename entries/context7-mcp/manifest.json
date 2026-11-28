@@ -1,0 +1,45 @@
+{
+  "id": "context7-mcp",
+  "name": "Context7 MCP",
+  "type": "mcp",
+  "version": "4.9.1",
+  "author": "Upstash, Inc.",
+  "description": "查询公开软件库的版本化文档和代码示例。通过 Upstash 托管服务检索，默认不配置 API 密钥。",
+  "tags": [
+    "documentation",
+    "developer-tools",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "linux"
+  ],
+  "capabilities": [
+    "resolve_library_id",
+    "query_documentation"
+  ],
+  "toolCount": 2,
+  "install": {
+    "method": "npx",
+    "packageName": "@upstash/context7-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@upstash/context7-mcp@4.9.1",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@upstash/context7-mcp@4.9.1",
+      "--transport",
+      "stdio"
+    ]
+  }
+}
