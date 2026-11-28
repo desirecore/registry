@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "context7-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Context7 MCP",
+        "summary": "查询公开软件库的版本化文档和代码示例。通过 Upstash 托管服务检索，默认不配置 API 密钥。",
+        "description": "固定 @upstash/context7-mcp@4.9.1，默认通过本地 stdio 启动，仅列出基础文档检索工具。需要 Node.js 20.18.1 或更高版本及可访问 npm 和 Context7 服务的网络。库名、查询文本及请求相关元数据会发送至 Upstash；请只提交公开库名和不含敏感内容的查询，不要传入内部代码、私有仓库信息、个人数据或凭据。无密钥使用受上游限流；如需更高额度，请通过本地密钥设置单独配置，不要将密钥放在对话、命令参数或共享清单中。DesireCore 独立收录，不代表上游背书。"
+      },
+      "en-US": {
+        "name": "Context7 MCP",
+        "summary": "Look up versioned public library documentation and examples using Upstash’s hosted service. No API key is configured by default.",
+        "description": "Pins @upstash/context7-mcp@4.9.1 and starts it locally over stdio with the base documentation lookup tools. Requires Node.js 20.18.1 or later and network access to npm and Context7. Library names, query text and request metadata are sent to Upstash. Use only public library names and nonsensitive queries; do not submit private code, private repository details, personal data or credentials. Upstream rate limits apply without an API key. Set an optional key locally and never put it in chat, command-line arguments or a shared manifest. Independently listed without upstream endorsement."
+      }
+    },
+    "tags": [
+      "documentation",
+      "developer-tools",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "4.9.1",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-11-28",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-11-27T08:38:05Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-11-28",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-11-28",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.1.tgz",
+      "ref": "4.9.1",
+      "sha256": "35b00e3a3b72628141f8e74325750063ce19b12339c2907a18ca77011c96ab61",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Upstash, Inc.",
+      "url": "https://github.com/upstash/context7",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "4.9.1",
+      "reviewedAt": "2026-11-28",
+      "reviewedBy": "DesireCore catalog review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "linux"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "resolve_library_id",
+      "query_documentation"
+    ],
+    "toolCount": 2
+  }
+}
