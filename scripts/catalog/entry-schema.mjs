@@ -8,3 +8,32 @@ export function isAuthoredRegistryEntry(entry) {
 export function isApplicationEntry(entry) {
   return ['docker-app', 'native-app', 'artifact', 'web-bundle'].includes(entry?.type)
 }
+
+/** Add the scoped MCP connection contract without replacing the published schema fingerprint. */
+export function withMcpDataDirectory(schema) {
+  const connection = schema?.definitions?.connection
+  if (!connection?.properties) return schema
+  return {
+    ...schema,
+    definitions: {
+      ...schema.definitions,
+      connection: {
+        ...connection,
+        properties: {
+          ...connection.properties,
+          requiresDataDirectory: {
+            const: true,
+            description: 'Require the user-selected data folder as the stdio working directory.',
+          },
+        },
+        allOf: [
+          ...(connection.allOf ?? []),
+          {
+            if: { required: ['requiresDataDirectory'] },
+            then: { properties: { transport: { const: 'stdio' } } },
+          },
+        ],
+      },
+    },
+  }
+}

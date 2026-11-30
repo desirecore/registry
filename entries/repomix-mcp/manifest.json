@@ -1,0 +1,50 @@
+{
+  "id": "repomix-mcp",
+  "name": "Repomix MCP",
+  "type": "mcp",
+  "version": "1.19.0",
+  "author": "yamadashy",
+  "description": "读取、打包用户选择的代码目录。",
+  "tags": [
+    "developer-tools",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "macos"
+  ],
+  "capabilities": [
+    "pack_codebase",
+    "read_repomix_output",
+    "grep_repomix_output",
+    "file_system_read_file",
+    "file_system_read_directory"
+  ],
+  "toolCount": 5,
+  "install": {
+    "method": "npx",
+    "packageName": "repomix",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "repomix@1.19.0",
+      "--mcp",
+      "--sandbox",
+      "."
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "requiresDataDirectory": true,
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "repomix@1.19.0",
+      "--mcp",
+      "--sandbox",
+      "."
+    ]
+  }
+}

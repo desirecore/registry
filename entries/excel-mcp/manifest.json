@@ -1,0 +1,59 @@
+{
+  "id": "excel-mcp",
+  "name": "Excel MCP",
+  "type": "mcp",
+  "version": "2.3.7",
+  "author": "Haris Musa",
+  "description": "只读查看用户选择目录中的 Excel 工作簿。",
+  "tags": [
+    "spreadsheet",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "macos"
+  ],
+  "capabilities": [
+    "describe_workbook",
+    "read_range"
+  ],
+  "toolCount": 5,
+  "install": {
+    "method": "uvx",
+    "packageName": "excel-mcp-server",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "excel-mcp-server==2.3.7",
+      "excel-mcp-server",
+      "stdio",
+      "--allow-dir",
+      ".",
+      "--read-only",
+      "--tools",
+      "workbooks"
+    ],
+    "env": {
+      "EXCEL_FILES_PATH": ""
+    }
+  },
+  "connection": {
+    "transport": "stdio",
+    "requiresDataDirectory": true,
+    "command": "uvx",
+    "args": [
+      "--from",
+      "excel-mcp-server==2.3.7",
+      "excel-mcp-server",
+      "stdio",
+      "--allow-dir",
+      ".",
+      "--read-only",
+      "--tools",
+      "workbooks"
+    ],
+    "env": {
+      "EXCEL_FILES_PATH": ""
+    }
+  }
+}
