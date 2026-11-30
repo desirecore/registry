@@ -40,6 +40,7 @@
   "connection": {
     "transport": "stdio",
     "requiresDataDirectory": true,
+    "workdirStrategy": "excel-allow-dir",
     "command": "uvx",
     "args": [
       "--from",

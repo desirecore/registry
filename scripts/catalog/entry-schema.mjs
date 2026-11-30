@@ -21,13 +21,18 @@ export function withMcpDataDirectory(schema) {
         ...connection,
         properties: {
           ...connection.properties,
+          workdirStrategy: {
+            enum: ['per-directory', 'excel-allow-dir'],
+            description: 'Opt into confirmed Agent workdirs using independent processes or native Excel allow-dir options.',
+          },
           requiresDataDirectory: {
             const: true,
-            description: 'Require the user-selected data folder as the stdio working directory.',
+            description: 'Require explicit user consent for the MCP data folders.',
           },
         },
         allOf: [
           ...(connection.allOf ?? []),
+          { if: { required: ['workdirStrategy'] }, then: { required: ['requiresDataDirectory'] } },
           {
             if: { required: ['requiresDataDirectory'] },
             then: { properties: { transport: { const: 'stdio' } } },

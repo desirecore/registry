@@ -37,6 +37,7 @@
   "connection": {
     "transport": "stdio",
     "requiresDataDirectory": true,
+    "workdirStrategy": "per-directory",
     "command": "npx",
     "args": [
       "--yes",
