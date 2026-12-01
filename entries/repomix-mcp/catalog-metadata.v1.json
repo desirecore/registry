@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "repomix-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Repomix MCP",
+        "summary": "读取、打包用户选择的代码目录。",
+        "description": "选择要读取或打包的代码目录。使用 `--sandbox .` 将可用文件工具限制在该目录。安装时由用户选择目录。需要 Node.js ≥22 和 npm，首次准备依赖时从官方包仓库下载。"
+      },
+      "en-US": {
+        "name": "Repomix MCP",
+        "summary": "Read and pack the code directory selected at installation.",
+        "description": "The sandbox starts in the selected directory and restricts the available file tools to that directory. Dependencies download from the upstream package registry."
+      }
+    },
+    "tags": [
+      "developer-tools",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.19.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-11-08T03:04:45Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/repomix",
+      "ref": "1.19.0",
+      "sha256": "e5504ac6a3e1729b27b78efa8e7f15c468bda64c5aad533566666e3d95ccc064"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "yamadashy",
+      "url": "https://github.com/yamadashy/repomix",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "1.19.0",
+      "reviewedAt": "2026-11-30",
+      "reviewedBy": "DesireCore catalog review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "macos"
+      ]
+    },
+    "requiredClientVersion": "10.0.218"
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "pack_codebase",
+      "read_repomix_output",
+      "grep_repomix_output",
+      "file_system_read_file",
+      "file_system_read_directory"
+    ],
+    "toolCount": 5
+  }
+}

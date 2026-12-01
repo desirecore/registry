@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv'
 import { findStaticMetrics } from './catalog/static-metadata.mjs'
 import { validateApplicationContract } from './catalog/application-contract.mjs'
-import { AUTHORED_ENTRY_SCHEMA_FILENAME, isAuthoredRegistryEntry } from './catalog/entry-schema.mjs'
+import { AUTHORED_ENTRY_SCHEMA_FILENAME, isAuthoredRegistryEntry, withMcpDataDirectory } from './catalog/entry-schema.mjs'
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const rootArgumentIndex = process.argv.indexOf('--root')
@@ -306,8 +306,8 @@ const compileEntrySchema = (schema, filename) => {
     return null
   }
 }
-const validateEntry = compileEntrySchema(entrySchema, 'registry-entry.schema.json')
-const validateAuthoredEntry = compileEntrySchema(authoredEntrySchema, AUTHORED_ENTRY_SCHEMA_FILENAME)
+const validateEntry = compileEntrySchema(withMcpDataDirectory(entrySchema), 'registry-entry.schema.json')
+const validateAuthoredEntry = compileEntrySchema(withMcpDataDirectory(authoredEntrySchema), AUTHORED_ENTRY_SCHEMA_FILENAME)
 
 const manifests = []
 const seenIds = new Set()

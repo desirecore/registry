@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "excel-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Excel MCP",
+        "summary": "只读查看用户选择目录中的 Excel 工作簿。",
+        "description": "选择存放工作簿的目录。使用 `--allow-dir .` 限定工作簿路径，默认只读。安装时由用户选择目录。需要 Python ≥3.11 和 uvx，首次准备依赖时从官方包仓库下载。"
+      },
+      "en-US": {
+        "name": "Excel MCP",
+        "summary": "Read Excel workbooks in the directory selected at installation.",
+        "description": "Workbooks are confined to the selected directory, with editing disabled by default. Dependencies download from the upstream package registry."
+      }
+    },
+    "tags": [
+      "spreadsheet",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "2.3.7",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-11-26T09:23:48.032384Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-11-30",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://pypi.org/project/excel-mcp-server",
+      "ref": "2.3.7",
+      "sha256": "25588638d39071b5d8fc0691b9451fa080543c468c8510a0d4ef675e3a66095f"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Haris Musa",
+      "url": "https://github.com/haris-musa/excel-mcp-server",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "2.3.7",
+      "reviewedAt": "2026-11-30",
+      "reviewedBy": "DesireCore catalog review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "macos"
+      ]
+    },
+    "requiredClientVersion": "10.0.218"
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "describe_workbook",
+      "read_range"
+    ],
+    "toolCount": 5
+  }
+}
