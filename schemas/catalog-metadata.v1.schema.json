@@ -364,7 +364,8 @@
                       "session.widgets",
                       "session.actions",
                       "tools",
-                      "skills"
+                      "skills",
+                      "compute.providers"
                     ],
                     "description": "具有实际宿主消费者的贡献点；未知贡献点不得接入。"
                   },
