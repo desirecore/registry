@@ -208,8 +208,8 @@ test('当前 v4.2 条目保持可读，原生应用与既有 App/Service 具备 
     httpApis: report.counts.httpApis,
     externalIntegrations: report.counts.externalIntegrations,
   }, {
-    totalEntries: 30,
-    dockerApps: 8,
+    totalEntries: 31,
+    dockerApps: 9,
     nativeApps: 3,
     mcpServices: 13,
     httpApis: 5,

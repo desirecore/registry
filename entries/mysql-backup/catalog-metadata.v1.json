@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "app",
+    "id": "mysql-backup"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "MySQL Backup",
+        "summary": "为 MySQL 配置定时备份、检查执行记录，并在隔离目标中恢复验证。",
+        "description": "为 MySQL 配置定时备份、检查执行记录，并在隔离目标中恢复验证。"
+      }
+    },
+    "tags": [
+      "mysql",
+      "backup",
+      "restore"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "3.0.5",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "unknown"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-04",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "unknown"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/yi-ge/mysql-backup.git",
+      "ref": "4ffbfd91b83f78028820af8ffa5c83a65afee040",
+      "path": "desirecore/mysql-backup-desirecore.zip",
+      "sha256": "db32bad6ffea70a8e065929cc0c0f05ac782d49910dfc049f21ba554e3530067"
+    }
+  },
+  "governance": {
+    "stewardship": "pointer",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry"
+    },
+    "upstreamMaintainer": {
+      "name": "yi-ge",
+      "url": "https://github.com/yi-ge/mysql-backup"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "license-covered"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "4ffbfd91b83f78028820af8ffa5c83a65afee040",
+      "reviewedAt": "2026-12-04",
+      "reviewedBy": "yi-ge",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "macos",
+        "windows",
+        "linux",
+        "web"
+      ]
+    },
+    "requiredClientVersion": "10.0.218"
+  },
+  "spec": {
+    "kind": "app",
+    "category": "tools",
+    "productKind": "application",
+    "entrypointKinds": [
+      "embedded-web"
+    ],
+    "placementPolicy": {
+      "showInMyApps": true,
+      "allowAgentBinding": true,
+      "allowNavPin": true
+    }
+  }
+}
