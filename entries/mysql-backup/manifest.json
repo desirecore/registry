@@ -1,0 +1,90 @@
+{
+  "id": "mysql-backup",
+  "name": "MySQL Backup",
+  "type": "docker-app",
+  "productKind": "application",
+  "version": "3.0.5",
+  "author": "yi-ge",
+  "description": "为 MySQL 配置定时备份、检查执行记录，并在隔离目标中恢复验证。",
+  "tags": [
+    "mysql",
+    "backup",
+    "restore"
+  ],
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAflBMVEVp2d4rj58NOF2n5+MqUWkjaIlSpLJdZmPhs3AHJWOjjmoBZmkNNlkON1tQuMMTTHQTTHNGeJCFfGeJu8AA//+Gt7wAVar/0HYPOFsWUnvC9+1n190VeIr9xXQAAAASSXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmrSuzAAAAIHRSTlP///f//v////8R/wVckv+gWP///wH/A//+/v////8A/uOCjxgAAASASURBVHjatZqLlqsqDIaDAlZrO+3M2XvraM37v+UJFy9VoNJK1qy5tJ3/IyH8ogsYxjgPQ1nXl6x5NzJs2xbx61YOw99JFuxPerEk8fflGyWvQxBDj3cJOJN8k30gP+srRPtVjgSw468/UjflWSLwZglg9ZuPYiWv42v4bwSch8vx+q340jmA0v9s/JlTXxNKBfi0Ph55RbhRlSiDMkujT4tCZUAT8Enzh/T1NFCJEg1fx41K9H4C2Ut9SgHenwF8qU+zcIY6WXlMI0GdJSqPXc9wSTd8XSPIkuoTIGF5dEDK4ccAsjGoOxHxWADndynln1zFzw/9ehfq4oufA7KGpH/y/HcdRJJSiD2MEICT+K8/CHJv8X3APQ+pk75hCHwPcDf///ua8QLhBuCf3/2RBwiYOQE8j9GnJHwEbBpw60cS7k4Ckr4TIKP0NcMzfDeAx8pTOIpk9B2AjEfL51sAji6dCICTXJIS4ax/ECBn6By+BwDRTQRLwJO+G9DFEfJuAcDVNdgN6CKSyPNuAcC1mgfQdXm+W34B2Oj7ASqL/KV6bj9qAOjYogQAOo3cR8kn9QmALuMMAybIgmP/fPqQAqB7h+UAIOs2ActwvC0RPVcuh1W0PescIoEAEN4NImy3VaKPJACwttkJ0LvCngjOSnjkr32/F2C6uVexMwkaCKMP7wTY1dIbguxeZqHkmfrwLoDdNKNgvUUw6PylUm9Y+X2AyU0E9FMwCdCtetP2KlwZE2T9mWo8fA2Y7VCA7BfBGJNXDbAg+ibpRdYHZDeAxTaWAKovnoM9hX5J4K59P2zuKQjQ6dYIR7vzxgI2t0QKQC0q2SH6CrDeEAgwUxlC7NYnwGZHYwCqDSXzMPji7ocXnAceJsJmS4Zi2ZCSOSCTtfHqdHo8Tqeq8AMcm0r21PPKbOTYPeYnn+QfY5yKCMDKh9aXALgqcfqa5VVUEYCw04Ggxiuqlb6P4AaE7Bo6VICH0afyF0VlCEUEIJAESPV/hdH8NiqFpp14DMBr18BmyWJqz5OvSFvAK7tWUzDOcDWNWf/tSsEFCNv1ErDozm/PLDgBQbsGPteEltg46CIGELZrY9NVRf3DF55x2g/ownZtAGRBz/vB3YBWXCFo162xiZU78N0lapFB0K7VyLPi36ppigiAsFPqs+tMr+R5mUW2qZ4FCNk1Tm06j7jav9DmHLx2PSmO08CrKKtQhCt47dostWmlKbM7PVYVewWgJ2XMv28EwMmN3rJrm4QEn2dbQ337gmOCnpB6GcZRefV475K5uGFshfKhbXTCNH9lLembN3EAnB+dYssFk5qj7zbowazgHKdtC00yD+2LvM/C3E+Xo590Q2j4B0QGafWbC7S+Z2HHJFBDyuFTrAB4tH5WQrryKP3LAAnLQ1EuAIcPXydwhoTDpxkYpgxS6Df1MJYoQXm0/tlmcLuk0L+YQwOt4HSOo05THw34olMhHx/c2Dqv1R/gps+1fH705Em9uSyPnpyPOTwzX6KySznY8etTCUcd/7Frq67L+WzOMPwPGG5AyNMqqD4AAAAASUVORK5CYII=",
+  "iconLetter": "M",
+  "platformSupport": [
+    "macos",
+    "windows",
+    "linux",
+    "web"
+  ],
+  "category": "tools",
+  "shortDesc": "为 MySQL 配置定时备份、检查执行记录，并在隔离目标中恢复验证。",
+  "fullDesc": "为 MySQL 配置定时备份、检查执行记录，并在隔离目标中恢复验证。",
+  "install": {
+    "method": "release",
+    "requirements": {
+      "docker": true,
+      "ports": []
+    }
+  },
+  "appRelease": {
+    "schemaVersion": 1,
+    "releaseDigest": "2c7e6f38078e63e8c36450cc685c4c69572ff9c8bbec4aaf304a3fe2532cbdff",
+    "manifestPath": "app-release.json",
+    "definitionSource": "manifest",
+    "requiredCapabilities": [
+      "app-authoring-v1",
+      "release"
+    ],
+    "imageRefs": [
+      "ghcr.io/yi-ge/mysql-backup@sha256:f8e899d6399ba9975e874122841bde67e89e2b475aec081a7533d4e16c02ce34"
+    ]
+  },
+  "source": {
+    "kind": "git",
+    "url": "https://github.com/yi-ge/mysql-backup.git",
+    "ref": "4ffbfd91b83f78028820af8ffa5c83a65afee040",
+    "path": "desirecore/mysql-backup-desirecore.zip",
+    "sha256": "db32bad6ffea70a8e065929cc0c0f05ac782d49910dfc049f21ba554e3530067"
+  },
+  "requiredClientVersion": "10.0.218",
+  "entrypoints": [
+    {
+      "id": "main",
+      "name": "Backup Workbench",
+      "kind": "embedded-web",
+      "serviceRef": "mysql-backup"
+    }
+  ],
+  "placementPolicy": {
+    "showInMyApps": true,
+    "allowAgentBinding": true,
+    "allowNavPin": true
+  },
+  "stewardship": "pointer",
+  "availability": "installable",
+  "license": "MIT",
+  "redistribution": "source-pointer-only",
+  "listingMaintainer": {
+    "name": "DesireCore Registry",
+    "url": "https://github.com/desirecore/registry"
+  },
+  "upstreamMaintainer": {
+    "name": "yi-ge",
+    "url": "https://github.com/yi-ge/mysql-backup"
+  },
+  "branding": {
+    "relationship": "independent-listing",
+    "nameUsage": "nominative",
+    "logoStatus": "license-covered"
+  },
+  "compliance": {
+    "licenseEvidencePath": "LICENSE",
+    "reviewedRef": "4ffbfd91b83f78028820af8ffa5c83a65afee040",
+    "reviewedAt": "2026-12-04",
+    "reviewedBy": "yi-ge",
+    "upstreamEndorsed": false
+  }
+}
