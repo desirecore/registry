@@ -1,0 +1,103 @@
+{
+  "id": "claude-subscription-provider",
+  "name": "Claude 订阅",
+  "type": "native-app",
+  "productKind": "plugin",
+  "extension": {
+    "apiVersion": "1.0.0",
+    "hosts": [
+      "agent-service"
+    ],
+    "runtime": {
+      "kind": "service",
+      "protocol": "mcp",
+      "descriptorRef": {
+        "path": "runtime.json",
+        "sha256": "b1ac82839a1a0549c6f0b755116d27141a289d17534027fb9d4473d11dec7110"
+      }
+    },
+    "contributes": [
+      {
+        "id": "provider",
+        "point": "compute.providers",
+        "contractVersion": 1,
+        "definitionRef": {
+          "path": "provider.json",
+          "sha256": "d5f7517ab9f53e9f670cfdb244d2242f752aadc409f6cc96aaa3ea14d8ca9ada"
+        }
+      }
+    ]
+  },
+  "version": "0.1.2",
+  "author": "DesireCore",
+  "description": "在 DesireCore 中使用本机 Claude Code 登录的算力插件。",
+  "tags": [
+    "Claude",
+    "算力",
+    "Provider"
+  ],
+  "icon": "AppWindow",
+  "iconLetter": "C",
+  "platformSupport": [
+    "macos",
+    "windows"
+  ],
+  "category": "tools",
+  "shortDesc": "在 DesireCore 中使用本机 Claude Code 登录的算力插件。",
+  "fullDesc": "支持 macOS arm64 和 Windows x64。启用后在算力页面选择本机默认 Claude Code 登录或 cac 环境。旧订阅绑定在选中来源就绪并报告同名模型后可自动承接。需要 Node.js 24.15 或更新版本及可用的 Claude Code 登录。使用受对应订阅额度和条款约束。插件许可证和上游署名随安装包附带。",
+  "install": {
+    "method": "release",
+    "requirements": {
+      "docker": false,
+      "ports": []
+    }
+  },
+  "appRelease": {
+    "schemaVersion": 1,
+    "releaseDigest": "0c7597bbbedb10fd37ec707a93e587eb943e8e0fdd9542cf087bb3ccbaff4b43",
+    "manifestPath": "app-release.json",
+    "definitionSource": "manifest",
+    "requiredCapabilities": [
+      "app-authoring-v1",
+      "release"
+    ]
+  },
+  "source": {
+    "kind": "release",
+    "url": "https://github.com/desirecore/claude-subscription-plugin/releases/download/v0.1.2/claude-subscription-0.1.2-desktop.zip",
+    "ref": "bd10f037a857f0abba1379ffc0a4b69a272bd2ae",
+    "sha256": "3a65a03bb8b4b419a0878aae4ea02dacb85520c1b2be2755e7450cf1b2f6c6e5"
+  },
+  "requiredClientVersion": "10.0.217",
+  "entrypoints": [],
+  "placementPolicy": {
+    "showInMyApps": false,
+    "allowNavPin": false,
+    "allowAgentBinding": false
+  },
+  "stewardship": "community",
+  "availability": "installable",
+  "license": "LicenseRef-DesireCore",
+  "redistribution": "source-pointer-only",
+  "listingMaintainer": {
+    "name": "DesireCore Registry maintainers",
+    "url": "https://github.com/desirecore/registry"
+  },
+  "upstreamMaintainer": {
+    "name": "DesireCore",
+    "url": "https://github.com/desirecore/claude-subscription-plugin"
+  },
+  "branding": {
+    "relationship": "independent-listing",
+    "nameUsage": "nominative",
+    "logoStatus": "not-used"
+  },
+  "compliance": {
+    "licenseEvidencePath": "LICENSE",
+    "noticePath": "LICENSE.upstream",
+    "reviewedRef": "bd10f037a857f0abba1379ffc0a4b69a272bd2ae",
+    "reviewedAt": "2026-12-04",
+    "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
+    "upstreamEndorsed": false
+  }
+}
