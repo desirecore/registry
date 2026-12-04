@@ -8,9 +8,9 @@
   "repository": "https://github.com/desirecore/registry",
   "lastUpdated": "2026-12-04",
   "stats": {
-    "totalEntries": 31,
+    "totalEntries": 32,
     "dockerApps": 9,
-    "nativeApps": 3,
+    "nativeApps": 4,
     "mcpServices": 13,
     "httpApis": 5,
     "externalIntegrations": 1
