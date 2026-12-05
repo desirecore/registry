@@ -132,7 +132,7 @@ test('普通条目与external-integration不被作者Schema重定义', () => {
       rmSync(join(root, 'entries', id), { recursive: true })
       mutate(root, 'manifest.json', manifest => {
         manifest.stats.totalEntries -= 1
-        const stat = { 'native-app': 'nativeApps', 'docker-app': 'dockerApps' }[entry.type]
+        const stat = { 'native-app': 'nativeApps', 'docker-app': 'dockerApps', 'web-bundle': 'webBundles' }[entry.type]
         if (stat) manifest.stats[stat] -= 1
       })
     }
