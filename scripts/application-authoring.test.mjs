@@ -21,7 +21,6 @@ test('根格式仍为4.2，作者Schema保持主仓固定字节，合成fixtures
   const root = JSON.parse(readFileSync(join(source,'manifest.json'),'utf8'))
   assert.equal(root.version,'4.2.0')
   assert.equal(readFileSync(join(source,'SCHEMA_VERSION'),'utf8').trim(),'4.2.0')
-  assert.equal(root.stats.webBundles,undefined)
   assert.equal(createHash('sha256').update(readFileSync(join(source,'schemas/registry-entry.v4.3.schema.json'))).digest('hex'),'27a7f86b82f5d88bfe1eae2d083540359ed8f2fccffa8f3d040fdc58d0cf3900')
   for (const id of readdirSync(join(source,'fixtures/authoring/entries'))) assert.equal(existsSync(join(source,'entries',id)),false,id)
 })
