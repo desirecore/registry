@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "rail-12306-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "12306 火车票查询 MCP",
+        "summary": "用中文站名查火车票、余票、中转和经停站。启动与查询会访问 12306，仅供查询，不提供购票。",
+        "description": "社区项目，支持中文城市名、车站名和中文工具说明。启动时从 12306 加载站点及查询信息，查票会发送日期、区间等条件。无需登录，请勿提供身份证号、账号或验证码。上游注明仅用于学习，结果以铁路官方渠道为准。使用本地 stdio，需要 Node.js 和 npm。"
+      },
+      "en-US": {
+        "name": "12306 Train Search MCP",
+        "summary": "Look up Chinese train stations, tickets, transfers and stops via 12306. Search only, without booking.",
+        "description": "Community project with Chinese station names and tool descriptions. Loads station data from 12306 on startup and sends travel dates and routes for ticket searches. No login is needed. Never enter ID numbers or account credentials. The author describes this as a learning project. Verify schedules and availability with the railway. Requires Node.js and npm over stdio."
+      }
+    },
+    "tags": [
+      "铁路",
+      "高铁",
+      "火车票",
+      "余票",
+      "车次",
+      "出行",
+      "train",
+      "12306-mcp",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.3.10",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-07-30T14:24:37Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/12306-mcp",
+      "ref": "0.3.10",
+      "sha256": "83734e9f9e5b278af879a8d97bc54d8c0c68a42b9bfeb9eab1978378529aa1c3",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Joooook",
+      "url": "https://github.com/Joooook/12306-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "0.3.10",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "get_current_date",
+      "get_stations_code_in_city",
+      "get_station_code_of_citys",
+      "get_station_code_by_names",
+      "get_station_by_telecode",
+      "get_tickets",
+      "get_interline_tickets",
+      "get_train_route_stations"
+    ],
+    "toolCount": 8
+  }
+}

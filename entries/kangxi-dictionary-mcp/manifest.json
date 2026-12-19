@@ -1,0 +1,50 @@
+{
+  "id": "kangxi-dictionary-mcp",
+  "name": "康熙字典 MCP",
+  "type": "mcp",
+  "version": "0.1.0",
+  "author": "Shunshi.AI",
+  "description": "本地查汉字简繁写法、拼音、部首、笔画和《康熙字典》原文，区分现代笔画和康熙笔画。",
+  "tags": [
+    "汉字",
+    "繁体",
+    "简体",
+    "拼音",
+    "部首",
+    "笔画",
+    "字典",
+    "kangxi",
+    "shunshi-kangxi-mcp",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "lookup_char",
+    "search_chars",
+    "analyze_text",
+    "dict_stats"
+  ],
+  "toolCount": 4,
+  "install": {
+    "method": "npx",
+    "packageName": "shunshi-kangxi-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "shunshi-kangxi-mcp@0.1.0"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "shunshi-kangxi-mcp@0.1.0"
+    ]
+  }
+}

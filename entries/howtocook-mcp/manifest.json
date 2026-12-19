@@ -1,0 +1,54 @@
+{
+  "id": "howtocook-mcp",
+  "name": "HowToCook 中文菜谱 MCP",
+  "type": "mcp",
+  "version": "0.2.2",
+  "author": "worryzyy",
+  "description": "按中文菜名查食材和步骤，按人数推荐菜单。通过本地菜谱库查询，无需外部菜谱账号。",
+  "tags": [
+    "做饭",
+    "食谱",
+    "菜谱",
+    "菜单",
+    "食材",
+    "烹饪",
+    "recipes",
+    "howtocook-mcp",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "mcp_howtocook_get_all_recipes",
+    "mcp_howtocook_get_recipes_by_category",
+    "mcp_howtocook_recommend_meals",
+    "mcp_howtocook_what_to_eat",
+    "mcp_howtocook_get_recipe_by_id"
+  ],
+  "toolCount": 5,
+  "install": {
+    "method": "npx",
+    "packageName": "howtocook-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "howtocook-mcp@0.2.2",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "howtocook-mcp@0.2.2",
+      "--transport",
+      "stdio"
+    ]
+  }
+}

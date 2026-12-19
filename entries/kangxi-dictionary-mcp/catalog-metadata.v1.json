@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "kangxi-dictionary-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "康熙字典 MCP",
+        "summary": "本地查汉字简繁写法、拼音、部首、笔画和《康熙字典》原文，区分现代笔画和康熙笔画。",
+        "description": "输入简体或繁体汉字，返回中文释义、拼音、注音和多种笔画数。部分工具说明为英文。需 Node.js 20 或更新版本及 npm。通过 stdio 使用随依赖安装的本地字表，查询无需在线字典。结果含上游署名和链接。古籍字形和现代规范可能不同。"
+      },
+      "en-US": {
+        "name": "Kangxi Dictionary MCP",
+        "summary": "Look up Chinese characters, readings, radicals and historical dictionary text locally. Compare modern and Kangxi stroke counts.",
+        "description": "Accepts simplified and traditional Chinese and returns Chinese definitions, pinyin, Bopomofo and stroke counts. Tool descriptions include English. Requires Node.js 20 or newer and npm. The stdio process uses a local dictionary dependency. Responses include source attribution and links. Historical forms may differ from modern usage."
+      }
+    },
+    "tags": [
+      "汉字",
+      "繁体",
+      "简体",
+      "拼音",
+      "部首",
+      "笔画",
+      "字典",
+      "kangxi",
+      "shunshi-kangxi-mcp",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.1.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-08-15T10:52:54Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/shunshi-kangxi-mcp",
+      "ref": "0.1.0",
+      "sha256": "89a4e5d58a8b044e48895465042877cae3e5b552b8bf7a0fc90b2476113b4795",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Shunshi.AI",
+      "url": "https://github.com/shunshi-ai/kangxi-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "0.1.0",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "lookup_char",
+      "search_chars",
+      "analyze_text",
+      "dict_stats"
+    ],
+    "toolCount": 4
+  }
+}
