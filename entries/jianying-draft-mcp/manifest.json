@@ -1,17 +1,17 @@
 {
   "id": "jianying-draft-mcp",
-  "name": "剪映草稿 MCP",
+  "name": "剪映官方 MCP",
   "type": "mcp",
-  "version": "0.1.1",
-  "author": "Angelo236",
-  "description": "按剪辑计划在本机生成可编辑的剪映草稿。需要设置素材和输出目录，目前仅收录。",
+  "version": "0.8.118",
+  "author": "剪映",
+  "description": "在 Agent 中接入剪映，查本地项目、创作和预览。剪映客户端与账号授权由官方流程处理。",
   "tags": [
     "剪映",
+    "剪映官方",
     "视频剪辑",
     "草稿",
-    "视频轨道",
-    "字幕",
-    "jianying",
+    "视频创作",
+    "capcut",
     "mcp"
   ],
   "icon": "terminal",
@@ -19,13 +19,57 @@
     "windows"
   ],
   "capabilities": [
-    "probe_media",
-    "validate_draft_plan",
-    "create_draft",
-    "get_draft_status",
-    "install_draft"
+    "claim_invite_reward",
+    "get_deeplink",
+    "preview_export_artifact",
+    "set_assistant",
+    "get_jianying_installation",
+    "install_jianying",
+    "list_projects",
+    "preview_video",
+    "export_video",
+    "show_task_interaction",
+    "show_client_update",
+    "show_client_install",
+    "get_jianying_login_state",
+    "video_card_action",
+    "interaction_card_action",
+    "video_card_player",
+    "create_project",
+    "open_project",
+    "get_jianying_state",
+    "submit_task",
+    "get_task",
+    "cancel_task",
+    "respond_interaction",
+    "open_and_submit_task",
+    "create_and_submit_task",
+    "resume_open_and_submit_task",
+    "set_editor_window_layout",
+    "get_agent_sessions",
+    "switch_agent_session",
+    "find_nodes"
   ],
   "connection": {
-    "transport": "stdio"
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "--registry=https://registry.npmjs.org/",
+      "@capcut/jianying-mcp@0.8.118"
+    ]
+  },
+  "toolCount": 30,
+  "install": {
+    "method": "npx",
+    "packageName": "@capcut/jianying-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "--registry=https://registry.npmjs.org/",
+      "@capcut/jianying-mcp@0.8.118"
+    ]
   }
 }

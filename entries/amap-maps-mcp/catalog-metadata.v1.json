@@ -10,13 +10,13 @@
     "i18n": {
       "zh-CN": {
         "name": "高德地图官方 MCP",
-        "summary": "提供地点搜索、路线规划与地理编码。需要高德 Web 服务 Key，目前仅收录。",
-        "description": "高德开放平台提供的 MCP。查询位置、出发地、目的地或坐标会把相应参数发送给高德。当前固定包在缺少用户 Key 时会退出，目录未开放自动安装。"
+        "summary": "地点搜索、地理编码和出行路线规划。安装前请配置高德 Web 服务 Key。",
+        "description": "本地 stdio 通过 Node.js 和 npm 启动，使用 DesireCore 凭据引用 amap_maps_api_key。地点、坐标和路线参数发送给高德。Key 所属应用的配额和服务条款以高德开放平台为准。"
       },
       "en-US": {
         "name": "AMap Maps MCP",
-        "summary": "Place search, routing, and geocoding with an AMap Web Service key. Listing only.",
-        "description": "AMap Open Platform MCP. Locations, routes, or coordinates are sent to AMap. The pinned package exits without a user key. Automated catalog installation is unavailable."
+        "summary": "Find places, geocode addresses and plan routes. Configure an AMap Web Service key before installation.",
+        "description": "Local Node.js stdio integration. Uses the DesireCore credential reference amap_maps_api_key. Places, coordinates, and routes are sent to AMap. Usage is governed by the key’s platform terms and quota."
       }
     },
     "tags": [
@@ -44,7 +44,9 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -57,11 +59,12 @@
       "kind": "package",
       "url": "https://www.npmjs.com/package/@amap/amap-maps-mcp-server",
       "ref": "0.0.8",
-      "sha256": "a9a639dbd60978f4a81f6830860522faa29306b56e06947a2013ba93586ed0e2"
+      "sha256": "a9a639dbd60978f4a81f6830860522faa29306b56e06947a2013ba93586ed0e2",
+      "path": "package"
     }
   },
   "governance": {
-    "availability": "listing-only",
+    "availability": "installable",
     "stewardship": "community",
     "license": {
       "state": "known",
@@ -83,6 +86,14 @@
       "relationship": "independent-listing",
       "nameUsage": "nominative",
       "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE.md",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "0.0.8",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
@@ -98,10 +109,19 @@
     "protocol": "mcp",
     "authType": "query",
     "capabilities": [
-      "poi_search",
-      "route_planning",
-      "geocoding",
-      "weather_query"
-    ]
+      "maps_regeocode",
+      "maps_geo",
+      "maps_ip_location",
+      "maps_weather",
+      "maps_search_detail",
+      "maps_bicycling",
+      "maps_direction_walking",
+      "maps_direction_driving",
+      "maps_direction_transit_integrated",
+      "maps_distance",
+      "maps_text_search",
+      "maps_around_search"
+    ],
+    "toolCount": 12
   }
 }

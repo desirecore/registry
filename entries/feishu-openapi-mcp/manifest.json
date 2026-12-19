@@ -4,13 +4,12 @@
   "type": "mcp",
   "version": "0.5.1",
   "author": "飞书开放平台",
-  "description": "按应用或用户授权访问飞书文档、消息和多维表格。真实租户授权待验收，目前仅收录。",
+  "description": "以飞书应用身份读取获授权的文档正文，工具说明支持中文。",
   "tags": [
     "飞书",
     "办公",
     "文档",
-    "多维表格",
-    "消息",
+    "只读",
     "lark",
     "mcp"
   ],
@@ -19,11 +18,49 @@
     "windows"
   ],
   "capabilities": [
-    "document_read",
-    "message_access",
-    "bitable_access"
+    "docx_v1_document_raw_content"
   ],
   "connection": {
-    "transport": "stdio"
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@larksuiteoapi/lark-mcp@0.5.1",
+      "mcp",
+      "--config",
+      "feishu-mcp.json",
+      "--mode",
+      "stdio",
+      "--language",
+      "zh",
+      "--token-mode",
+      "tenant_access_token",
+      "--tools",
+      "docx.v1.document.rawContent"
+    ],
+    "requiresDataDirectory": true
+  },
+  "toolCount": 1,
+  "install": {
+    "method": "npx",
+    "packageName": "@larksuiteoapi/lark-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@larksuiteoapi/lark-mcp@0.5.1",
+      "mcp",
+      "--config",
+      "feishu-mcp.json",
+      "--mode",
+      "stdio",
+      "--language",
+      "zh",
+      "--token-mode",
+      "tenant_access_token",
+      "--tools",
+      "docx.v1.document.rawContent"
+    ]
   }
 }
