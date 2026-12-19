@@ -1,0 +1,25 @@
+{
+  "id": "chinese-weather-mcp",
+  "name": "中文天气 MCP（社区）",
+  "type": "mcp",
+  "version": "1.0.2",
+  "author": "chenXming",
+  "description": "支持中文城市名的天气查询。固定包包含内置凭据回退，目前仅收录。",
+  "tags": [
+    "天气",
+    "城市天气",
+    "预报",
+    "weather",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "weather_query"
+  ],
+  "connection": {
+    "transport": "stdio"
+  }
+}

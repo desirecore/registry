@@ -1,0 +1,29 @@
+{
+  "id": "feishu-openapi-mcp",
+  "name": "飞书官方 OpenAPI MCP",
+  "type": "mcp",
+  "version": "0.5.1",
+  "author": "飞书开放平台",
+  "description": "按应用或用户授权访问飞书文档、消息和多维表格。真实租户授权待验收，目前仅收录。",
+  "tags": [
+    "飞书",
+    "办公",
+    "文档",
+    "多维表格",
+    "消息",
+    "lark",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "document_read",
+    "message_access",
+    "bitable_access"
+  ],
+  "connection": {
+    "transport": "stdio"
+  }
+}

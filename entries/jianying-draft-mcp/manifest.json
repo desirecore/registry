@@ -1,0 +1,31 @@
+{
+  "id": "jianying-draft-mcp",
+  "name": "剪映草稿 MCP",
+  "type": "mcp",
+  "version": "0.1.1",
+  "author": "Angelo236",
+  "description": "按剪辑计划在本机生成可编辑的剪映草稿。需要设置素材和输出目录，目前仅收录。",
+  "tags": [
+    "剪映",
+    "视频剪辑",
+    "草稿",
+    "视频轨道",
+    "字幕",
+    "jianying",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "probe_media",
+    "validate_draft_plan",
+    "create_draft",
+    "get_draft_status",
+    "install_draft"
+  ],
+  "connection": {
+    "transport": "stdio"
+  }
+}

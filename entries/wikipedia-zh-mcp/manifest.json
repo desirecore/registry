@@ -1,0 +1,72 @@
+{
+  "id": "wikipedia-zh-mcp",
+  "name": "中文维基百科 MCP",
+  "type": "mcp",
+  "version": "2.0.1",
+  "author": "Rudra Ravi",
+  "description": "查找中文维基百科条目、摘要和来源链接。查询会发送给维基百科。",
+  "tags": [
+    "维基百科",
+    "百科",
+    "中文检索",
+    "公开知识",
+    "wikipedia",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "search_wikipedia",
+    "wikipedia_search_wikipedia",
+    "test_wikipedia_connectivity",
+    "wikipedia_test_wikipedia_connectivity",
+    "get_article",
+    "wikipedia_get_article",
+    "get_summary",
+    "wikipedia_get_summary",
+    "summarize_article_for_query",
+    "wikipedia_summarize_article_for_query",
+    "summarize_article_section",
+    "wikipedia_summarize_article_section",
+    "extract_key_facts",
+    "wikipedia_extract_key_facts",
+    "get_related_topics",
+    "wikipedia_get_related_topics",
+    "get_sections",
+    "wikipedia_get_sections",
+    "get_links",
+    "wikipedia_get_links",
+    "get_coordinates",
+    "wikipedia_get_coordinates"
+  ],
+  "connection": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "wikipedia-mcp==2.0.1",
+      "wikipedia-mcp",
+      "--language",
+      "zh-hans",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "toolCount": 22,
+  "install": {
+    "method": "uvx",
+    "packageName": "wikipedia-mcp",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "wikipedia-mcp==2.0.1",
+      "wikipedia-mcp",
+      "--language",
+      "zh-hans",
+      "--transport",
+      "stdio"
+    ]
+  }
+}
