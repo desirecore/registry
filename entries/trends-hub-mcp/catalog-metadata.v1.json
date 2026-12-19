@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "trends-hub-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Trends Hub 中文热榜 MCP",
+        "summary": "查询知乎、微博、澎湃新闻等中文热榜。请求会发往对应平台，各榜单可用性可能不同。",
+        "description": "提供中文工具说明，可按来源获取热点、科技资讯和阅读榜单。通过本地 stdio 启动，需要 Node.js 和 npm。调用时会向所选站点发送榜单请求和筛选条件，无需填写账号或密钥。外部内容仅供参考，来源可能限流或更改接口。"
+      },
+      "en-US": {
+        "name": "Trends Hub MCP",
+        "summary": "Read Chinese trending topics from Zhihu, Weibo, The Paper and other outlets. Queries contact each source directly.",
+        "description": "Includes Chinese tool descriptions for news, technology and reading charts. Local stdio requires Node.js and npm. Requests and filters go to the selected outlet. No credentials are configured. Sources may throttle requests or change their interfaces."
+      }
+    },
+    "tags": [
+      "新闻",
+      "热点",
+      "热搜",
+      "微博",
+      "知乎",
+      "澎湃新闻",
+      "少数派",
+      "news",
+      "mcp-trends-hub",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.7.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-01-31T04:13:23Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/mcp-trends-hub",
+      "ref": "1.7.0",
+      "sha256": "9724501f9bffff1bd23415e3567a66f881fe4ba15131fcd5e661442ad7c4eb31",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE.md"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "baranwang",
+      "url": "https://github.com/baranwang/mcp-trends-hub",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE.md",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "1.7.0",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "get_36kr_trending",
+      "get_9to5mac_news",
+      "get_bbc_news",
+      "get_bilibili_rank",
+      "get_douban_rank",
+      "get_douyin_trending",
+      "get_gcores_new",
+      "get_ifanr_news",
+      "get_infoq_news",
+      "get_juejin_article_rank",
+      "get_netease_news_trending",
+      "get_nytimes_news",
+      "get_smzdm_rank",
+      "get_sspai_rank",
+      "get_tencent_news_trending",
+      "get_thepaper_trending",
+      "get_theverge_news",
+      "get_toutiao_trending",
+      "get_weibo_trending",
+      "get_weread_rank",
+      "get_zhihu_trending"
+    ],
+    "toolCount": 21
+  }
+}

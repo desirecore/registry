@@ -1,0 +1,67 @@
+{
+  "id": "trends-hub-mcp",
+  "name": "Trends Hub 中文热榜 MCP",
+  "type": "mcp",
+  "version": "1.7.0",
+  "author": "baranwang",
+  "description": "查询知乎、微博、澎湃新闻等中文热榜。请求会发往对应平台，各榜单可用性可能不同。",
+  "tags": [
+    "新闻",
+    "热点",
+    "热搜",
+    "微博",
+    "知乎",
+    "澎湃新闻",
+    "少数派",
+    "news",
+    "mcp-trends-hub",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "get_36kr_trending",
+    "get_9to5mac_news",
+    "get_bbc_news",
+    "get_bilibili_rank",
+    "get_douban_rank",
+    "get_douyin_trending",
+    "get_gcores_new",
+    "get_ifanr_news",
+    "get_infoq_news",
+    "get_juejin_article_rank",
+    "get_netease_news_trending",
+    "get_nytimes_news",
+    "get_smzdm_rank",
+    "get_sspai_rank",
+    "get_tencent_news_trending",
+    "get_thepaper_trending",
+    "get_theverge_news",
+    "get_toutiao_trending",
+    "get_weibo_trending",
+    "get_weread_rank",
+    "get_zhihu_trending"
+  ],
+  "toolCount": 21,
+  "install": {
+    "method": "npx",
+    "packageName": "mcp-trends-hub",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "mcp-trends-hub@1.7.0"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "mcp-trends-hub@1.7.0"
+    ]
+  }
+}

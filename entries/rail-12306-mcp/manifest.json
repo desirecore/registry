@@ -1,0 +1,53 @@
+{
+  "id": "rail-12306-mcp",
+  "name": "12306 火车票查询 MCP",
+  "type": "mcp",
+  "version": "0.3.10",
+  "author": "Joooook",
+  "description": "用中文站名查火车票、余票、中转和经停站。启动与查询会访问 12306，仅供查询，不提供购票。",
+  "tags": [
+    "铁路",
+    "高铁",
+    "火车票",
+    "余票",
+    "车次",
+    "出行",
+    "train",
+    "12306-mcp",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "get_current_date",
+    "get_stations_code_in_city",
+    "get_station_code_of_citys",
+    "get_station_code_by_names",
+    "get_station_by_telecode",
+    "get_tickets",
+    "get_interline_tickets",
+    "get_train_route_stations"
+  ],
+  "toolCount": 8,
+  "install": {
+    "method": "npx",
+    "packageName": "12306-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "12306-mcp@0.3.10"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "12306-mcp@0.3.10"
+    ]
+  }
+}
