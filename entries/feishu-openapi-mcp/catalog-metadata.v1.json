@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "feishu-openapi-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "飞书官方 OpenAPI MCP",
+        "summary": "按应用或用户授权访问飞书文档、消息和多维表格。真实租户授权待验收，目前仅收录。",
+        "description": "连接器支持中文工具说明以及按工具选择。业务调用依赖飞书应用、租户权限或用户 OAuth。工具能否读写取决于授权范围及已启用的接口。目录未开放自动安装。"
+      },
+      "en-US": {
+        "name": "Feishu OpenAPI MCP",
+        "summary": "Access Feishu documents, messages, and Bitable with app or user authorization. Listing only.",
+        "description": "Offers Chinese tool descriptions and a configurable tool set. Calls require an app and tenant permissions or user OAuth. Reads and writes depend on the authorized scopes and enabled tools. Automated catalog installation is unavailable."
+      }
+    },
+    "tags": [
+      "飞书",
+      "办公",
+      "文档",
+      "多维表格",
+      "消息",
+      "lark",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.5.1",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "unknown"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@larksuiteoapi/lark-mcp",
+      "ref": "0.5.1",
+      "sha256": "b5ec8ffee9861f4bb290d2de10b5609e1d548531670fa8a53b3ff8015e278e73"
+    }
+  },
+  "governance": {
+    "availability": "listing-only",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "飞书开放平台",
+      "url": "https://github.com/larksuite/lark-openapi-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "oauth",
+    "capabilities": [
+      "document_read",
+      "message_access",
+      "bitable_access"
+    ]
+  }
+}

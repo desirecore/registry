@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "amap-maps-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "高德地图官方 MCP",
+        "summary": "提供地点搜索、路线规划与地理编码。需要高德 Web 服务 Key，目前仅收录。",
+        "description": "高德开放平台提供的 MCP。查询位置、出发地、目的地或坐标会把相应参数发送给高德。当前固定包在缺少用户 Key 时会退出，目录未开放自动安装。"
+      },
+      "en-US": {
+        "name": "AMap Maps MCP",
+        "summary": "Place search, routing, and geocoding with an AMap Web Service key. Listing only.",
+        "description": "AMap Open Platform MCP. Locations, routes, or coordinates are sent to AMap. The pinned package exits without a user key. Automated catalog installation is unavailable."
+      }
+    },
+    "tags": [
+      "高德地图",
+      "地点搜索",
+      "路线规划",
+      "地理编码",
+      "出行",
+      "amap",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.0.8",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "unknown"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@amap/amap-maps-mcp-server",
+      "ref": "0.0.8",
+      "sha256": "a9a639dbd60978f4a81f6830860522faa29306b56e06947a2013ba93586ed0e2"
+    }
+  },
+  "governance": {
+    "availability": "listing-only",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "ISC",
+      "evidencePath": "LICENSE.md"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "高德地图",
+      "url": "https://developer.amap.com/api/mcp-server/gettingstarted",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "query",
+    "capabilities": [
+      "poi_search",
+      "route_planning",
+      "geocoding",
+      "weather_query"
+    ]
+  }
+}

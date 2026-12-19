@@ -1,0 +1,30 @@
+{
+  "id": "amap-maps-mcp",
+  "name": "高德地图官方 MCP",
+  "type": "mcp",
+  "version": "0.0.8",
+  "author": "高德地图",
+  "description": "提供地点搜索、路线规划与地理编码。需要高德 Web 服务 Key，目前仅收录。",
+  "tags": [
+    "高德地图",
+    "地点搜索",
+    "路线规划",
+    "地理编码",
+    "出行",
+    "amap",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "poi_search",
+    "route_planning",
+    "geocoding",
+    "weather_query"
+  ],
+  "connection": {
+    "transport": "stdio"
+  }
+}

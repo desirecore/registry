@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "wikipedia-zh-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "中文维基百科 MCP",
+        "summary": "查找中文维基百科条目、摘要和来源链接。查询会发送给维基百科。",
+        "description": "使用 uvx 和 Python 3.10 或更新版本。本机通过 stdio 启动，有简体中文设置，部分摘要会保留原文繁体字。需要能访问维基百科，工具说明主要为英文。只提交可公开的查询。"
+      },
+      "en-US": {
+        "name": "Chinese Wikipedia MCP",
+        "summary": "Search Chinese Wikipedia and retrieve article summaries and sources. Queries are sent to Wikipedia.",
+        "description": "Runs over local stdio with uvx and Python 3.10 or newer. The Simplified Chinese setting can still yield original Traditional Chinese snippets. Tool descriptions are primarily English. Wikipedia must be reachable. Use public queries."
+      }
+    },
+    "tags": [
+      "维基百科",
+      "百科",
+      "中文检索",
+      "公开知识",
+      "wikipedia",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "2.0.1",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-05-01T03:31:36Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://pypi.org/project/wikipedia-mcp",
+      "ref": "2.0.1",
+      "sha256": "81ab8d495044143f2a2fd452e5b40f417d8b57ccd9fca144dca8f8fea5fd9426"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Rudra Ravi",
+      "url": "https://github.com/Rudra-ravi/wikipedia-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "2.0.1",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "search_wikipedia",
+      "wikipedia_search_wikipedia",
+      "test_wikipedia_connectivity",
+      "wikipedia_test_wikipedia_connectivity",
+      "get_article",
+      "wikipedia_get_article",
+      "get_summary",
+      "wikipedia_get_summary",
+      "summarize_article_for_query",
+      "wikipedia_summarize_article_for_query",
+      "summarize_article_section",
+      "wikipedia_summarize_article_section",
+      "extract_key_facts",
+      "wikipedia_extract_key_facts",
+      "get_related_topics",
+      "wikipedia_get_related_topics",
+      "get_sections",
+      "wikipedia_get_sections",
+      "get_links",
+      "wikipedia_get_links",
+      "get_coordinates",
+      "wikipedia_get_coordinates"
+    ],
+    "toolCount": 22
+  }
+}

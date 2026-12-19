@@ -1,0 +1,54 @@
+{
+  "id": "china-festival-mcp",
+  "name": "中国节假日与调休 MCP",
+  "type": "mcp",
+  "version": "0.1.14",
+  "author": "Eis4TY",
+  "description": "查询中国节假日和补班，支持公农历换算及节气。",
+  "tags": [
+    "节假日",
+    "调休",
+    "补班",
+    "农历",
+    "节气",
+    "china-holidays",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "holiday_info",
+    "current_year_holidays",
+    "next_holiday",
+    "current_year_work_days",
+    "month_calendar",
+    "gregorian_to_lunar",
+    "lunar_to_gregorian",
+    "get_lunar_string",
+    "get_24_lunar_feast",
+    "get_8zi",
+    "get_weekday"
+  ],
+  "connection": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "china-festival-mcp==0.1.14",
+      "china-festival-mcp"
+    ]
+  },
+  "toolCount": 11,
+  "install": {
+    "method": "uvx",
+    "packageName": "china-festival-mcp",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "china-festival-mcp==0.1.14",
+      "china-festival-mcp"
+    ]
+  }
+}

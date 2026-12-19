@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "chinese-weather-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "中文天气 MCP（社区）",
+        "summary": "支持中文城市名的天气查询。固定包包含内置凭据回退，目前仅收录。",
+        "description": "上游通过 OpenWeather 查询天气。已核对 1.0.2 发行物，其中含内置 API 凭据回退。应先由上游移除该回退并发布新版本，再核验用户密钥路径和中文查询。目录未提供启动或安装配置。"
+      },
+      "en-US": {
+        "name": "Chinese Weather MCP",
+        "summary": "Weather lookup with Chinese city names. Listing only because the package includes an embedded credential fallback.",
+        "description": "Queries OpenWeather. The reviewed 1.0.2 package includes an embedded API credential fallback. A new release should remove the fallback before its user-key flow and Chinese queries can be verified. No launch configuration is provided."
+      }
+    },
+    "tags": [
+      "天气",
+      "城市天气",
+      "预报",
+      "weather",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.0.2",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "unknown"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@chenxming/mcp-weather-server",
+      "ref": "1.0.2",
+      "sha256": "4acf0ae470a14e3825f835e969f76cdd3e53d16085476460bc395a04e9bc465a"
+    }
+  },
+  "governance": {
+    "availability": "listing-only",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "chenXming",
+      "url": "https://github.com/chenXming/weather-mcp-server",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "weather_query"
+    ]
+  }
+}

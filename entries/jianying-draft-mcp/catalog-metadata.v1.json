@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "jianying-draft-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "剪映草稿 MCP",
+        "summary": "按剪辑计划在本机生成可编辑的剪映草稿。需要设置素材和输出目录，目前仅收录。",
+        "description": "独立社区项目。输入为剪辑计划和本地素材，输出包含可编辑视频轨道与字幕。上游支持新建草稿和显式安装到剪映草稿目录。需要 Python 3.11–3.13、媒体探测组件与实际素材路径。Windows 上剪映打开、再编辑和导出仍待真机核实。"
+      },
+      "en-US": {
+        "name": "Jianying Draft MCP",
+        "summary": "Generate editable local Jianying drafts from a validated edit plan. Listing only pending target-machine validation.",
+        "description": "Independent community project. Uses an edit plan and local media. Produces editable video tracks and subtitles, with explicit draft installation into Jianying. Requires Python 3.11–3.13 and media probing. Opening, editing, and exporting in Jianying on Windows remain to be verified."
+      }
+    },
+    "tags": [
+      "剪映",
+      "视频剪辑",
+      "草稿",
+      "视频轨道",
+      "字幕",
+      "jianying",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.1.1",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "unknown"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "git",
+      "url": "https://github.com/Angelo236/jianying-draft-mcp",
+      "ref": "bbdc5b2bf8bc7d9ac2ec3184770fcfd8c6976731"
+    }
+  },
+  "governance": {
+    "availability": "listing-only",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "Apache-2.0",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Angelo236",
+      "url": "https://github.com/Angelo236/jianying-draft-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "probe_media",
+      "validate_draft_plan",
+      "create_draft",
+      "get_draft_status",
+      "install_draft"
+    ]
+  }
+}
