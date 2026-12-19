@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "time-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Time MCP",
+        "summary": "查询世界各地的当前时间，按指定日期进行时区换算，识别夏令时切换造成的歧义。",
+        "description": "需要 uvx 和 Python 3.10 或更高版本。通过本地 stdio 读取系统时钟和时区数据，不连接日历，也不需要把时间查询发送到远程服务。省略时区时采用本机时区。"
+      },
+      "en-US": {
+        "name": "Time MCP",
+        "summary": "Look up local times and convert a date and time between zones, including daylight-saving changes.",
+        "description": "Requires uvx and Python 3.10 or newer. Uses the local clock and time zone database over stdio. No calendar access or remote time lookup is required. Omitted zones default to the host zone."
+      }
+    },
+    "tags": [
+      "time",
+      "timezone",
+      "productivity",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "2026.12.18",
+    "versionScheme": "calver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-12-18T07:20:05Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://pypi.org/project/mcp-server-time",
+      "ref": "2026.12.18",
+      "sha256": "d640d8985bcc3611d0e56e68adc066739254316e20b5976e2463c43f9e96d547",
+      "path": "mcp_server_time"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Model Context Protocol",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "2026.12.18",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "get_current_time",
+      "convert_time",
+      "get_time_ago"
+    ],
+    "toolCount": 3
+  }
+}

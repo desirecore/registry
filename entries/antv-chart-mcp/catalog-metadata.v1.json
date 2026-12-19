@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "antv-chart-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "AntV Chart MCP",
+        "summary": "生成统计图、地图和流程图。默认把数据发送给 AntV 在线渲染服务，仅适用于公开数据。",
+        "description": "需 Node.js 18 或更高版本及 npm。本地 stdio 进程默认会把图表数据、标题、标签或坐标发送到 antv-studio.alipay.com，结果可能是可分享的远程链接。使用前确认允许外发，不要提交内部数据、个人信息或密钥。托管服务另受上游条款和可用性限制。也可自行部署兼容渲染端点并另行配置。"
+      },
+      "en-US": {
+        "name": "AntV Chart MCP",
+        "summary": "Create charts, maps and diagrams. Data goes to AntV’s hosted renderer by default. Use public inputs only.",
+        "description": "Requires Node.js 18 or newer and npm. By default the local stdio process sends chart data, titles, labels or coordinates to antv-studio.alipay.com and may return a shareable remote URL. Confirm permission to send data and exclude internal data, personal information and secrets. Upstream terms and availability apply. A compatible self-hosted renderer can be configured separately."
+      }
+    },
+    "tags": [
+      "charts",
+      "visualization",
+      "analytics",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.9.10",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-02-25T03:36:04Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@antv/mcp-server-chart",
+      "ref": "0.9.10",
+      "sha256": "fdebfbb7dc078e34b5465231571dfd6ae4e8f11145f1cef2cff833775782d02f",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "AntV",
+      "url": "https://github.com/antvis/mcp-server-chart",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "0.9.10",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "generate_area_chart",
+      "generate_bar_chart",
+      "generate_boxplot_chart",
+      "generate_column_chart",
+      "generate_district_map",
+      "generate_dual_axes_chart",
+      "generate_fishbone_diagram",
+      "generate_flow_diagram",
+      "generate_funnel_chart",
+      "generate_histogram_chart",
+      "generate_line_chart",
+      "generate_liquid_chart",
+      "generate_mind_map",
+      "generate_network_graph",
+      "generate_organization_chart",
+      "generate_path_map",
+      "generate_pie_chart",
+      "generate_pin_map",
+      "generate_radar_chart",
+      "generate_sankey_chart",
+      "generate_scatter_chart",
+      "generate_treemap_chart",
+      "generate_venn_chart",
+      "generate_violin_chart",
+      "generate_waterfall_chart",
+      "generate_word_cloud_chart",
+      "generate_spreadsheet"
+    ],
+    "toolCount": 27
+  }
+}
