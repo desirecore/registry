@@ -1,0 +1,43 @@
+{
+  "id": "time-mcp",
+  "name": "Time MCP",
+  "type": "mcp",
+  "version": "2026.12.18",
+  "author": "Model Context Protocol",
+  "description": "查询世界各地的当前时间，按指定日期进行时区换算，识别夏令时切换造成的歧义。",
+  "tags": [
+    "time",
+    "timezone",
+    "productivity",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "get_current_time",
+    "convert_time",
+    "get_time_ago"
+  ],
+  "toolCount": 3,
+  "install": {
+    "method": "uvx",
+    "packageName": "mcp-server-time",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcp-server-time==2026.12.18",
+      "mcp-server-time"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcp-server-time==2026.12.18",
+      "mcp-server-time"
+    ]
+  }
+}

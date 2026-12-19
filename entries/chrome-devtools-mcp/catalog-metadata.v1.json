@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "chrome-devtools-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Chrome DevTools MCP",
+        "summary": "在独立的无头 Chrome 中调试网页、检查网络请求和分析性能。可执行页面脚本和表单操作。",
+        "description": "需安装 Chrome 稳定版、npm 和受支持的 Node.js。服务按需启动带临时配置的无头 Chrome，不自动附着现有浏览器。已关闭本服务的使用统计和 CrUX 查询。页面仍会访问网络，浏览器本身的数据设置另计。页面内容、请求、截图和脚本结果可能返回给调用方。仅测试获授权的页面，提交表单或上传文件前确认影响。"
+      },
+      "en-US": {
+        "name": "Chrome DevTools MCP",
+        "summary": "Debug pages, inspect network traffic and profile performance in isolated headless Chrome. Tools can run page scripts and submit forms.",
+        "description": "Requires stable Chrome, npm and a supported Node.js version. Starts a headless browser with a temporary profile on demand, without automatically attaching to an existing session. MCP usage statistics and CrUX lookups are disabled. Pages can still access the network and Chrome has separate data settings. Page contents, requests, screenshots and script results can reach the caller. Use authorized pages and confirm side effects before submitting forms or uploading files."
+      }
+    },
+    "tags": [
+      "browser",
+      "developer-tools",
+      "performance",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "1.17.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-12-17T15:58:41Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/chrome-devtools-mcp",
+      "ref": "1.17.0",
+      "sha256": "c1d739dbc1b3345bde4085cce6d91ed4de4c77cc080d0201967eed941bd9a003",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "BSD-3-Clause",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Chrome DevTools",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "1.17.0",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "click",
+      "close_page",
+      "drag",
+      "emulate",
+      "evaluate_script",
+      "fill",
+      "fill_form",
+      "get_console_message",
+      "get_css_styles",
+      "get_devtools_comments",
+      "get_network_request",
+      "handle_dialog",
+      "hover",
+      "lighthouse_audit",
+      "list_console_messages",
+      "list_network_requests",
+      "list_pages",
+      "navigate_page",
+      "new_page",
+      "open_devtools",
+      "performance_analyze_custom_track",
+      "performance_analyze_insight",
+      "performance_start_trace",
+      "performance_stop_trace",
+      "press_key",
+      "resize_page",
+      "resolve_devtools_comment",
+      "reveal_in_devtools",
+      "screencast_start",
+      "screencast_stop",
+      "select_page",
+      "set_logpoints",
+      "take_heapsnapshot",
+      "take_screenshot",
+      "take_snapshot",
+      "type_text",
+      "upload_file",
+      "wait_for"
+    ],
+    "toolCount": 38
+  }
+}

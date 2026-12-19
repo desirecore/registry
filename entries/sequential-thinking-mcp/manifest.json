@@ -1,0 +1,46 @@
+{
+  "id": "sequential-thinking-mcp",
+  "name": "Sequential Thinking MCP",
+  "type": "mcp",
+  "version": "2.2.2",
+  "author": "Model Context Protocol",
+  "description": "在当前连接中记录任务步骤、修订和备选分支，便于整理复杂任务。",
+  "tags": [
+    "planning",
+    "productivity",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "sequentialthinking"
+  ],
+  "toolCount": 1,
+  "install": {
+    "method": "npx",
+    "packageName": "@modelcontextprotocol/server-sequential-thinking",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@modelcontextprotocol/server-sequential-thinking@2.2.2"
+    ],
+    "env": {
+      "DISABLE_THOUGHT_LOGGING": "true"
+    }
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@modelcontextprotocol/server-sequential-thinking@2.2.2"
+    ],
+    "env": {
+      "DISABLE_THOUGHT_LOGGING": "true"
+    }
+  }
+}

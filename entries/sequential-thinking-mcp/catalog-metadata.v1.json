@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "service",
+    "id": "sequential-thinking-mcp"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "Sequential Thinking MCP",
+        "summary": "在当前连接中记录任务步骤、修订和备选分支，便于整理复杂任务。",
+        "description": "需要 Node.js 24 或更高版本及 npm。通过本地 stdio 运行，步骤历史保存在服务进程中。已关闭服务端步骤日志，客户端仍可记录工具参数。只提交适合共享的任务摘要，不要写入密钥或个人信息。"
+      },
+      "en-US": {
+        "name": "Sequential Thinking MCP",
+        "summary": "Track task steps, revisions and alternatives for the lifetime of a connection.",
+        "description": "Requires Node.js 24 or newer and npm. Step history stays in the local stdio process. Server step logging is disabled, but the client may record tool arguments. Use shareable task summaries and exclude secrets and personal data."
+      }
+    },
+    "tags": [
+      "planning",
+      "productivity",
+      "mcp"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "2.2.2",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-12-18T07:22:01Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking",
+      "ref": "2.2.2",
+      "sha256": "bcd207722eb79f0e7c77e8f14e0fe0f9ff080e3a2c9274cc45758379bd113da7",
+      "path": "package"
+    }
+  },
+  "governance": {
+    "availability": "installable",
+    "stewardship": "community",
+    "license": {
+      "state": "known",
+      "value": "Apache-2.0 AND MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry",
+      "url": "https://github.com/desirecore/registry",
+      "verified": true
+    },
+    "upstreamMaintainer": {
+      "name": "Model Context Protocol",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "verified": true
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "2.2.2",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "windows"
+      ]
+    }
+  },
+  "spec": {
+    "kind": "service",
+    "protocol": "mcp",
+    "authType": "none",
+    "capabilities": [
+      "sequentialthinking"
+    ],
+    "toolCount": 1
+  }
+}

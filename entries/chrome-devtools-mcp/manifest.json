@@ -1,0 +1,86 @@
+{
+  "id": "chrome-devtools-mcp",
+  "name": "Chrome DevTools MCP",
+  "type": "mcp",
+  "version": "1.17.0",
+  "author": "Chrome DevTools",
+  "description": "在独立的无头 Chrome 中调试网页、检查网络请求和分析性能。可执行页面脚本和表单操作。",
+  "tags": [
+    "browser",
+    "developer-tools",
+    "performance",
+    "mcp"
+  ],
+  "icon": "terminal",
+  "platformSupport": [
+    "windows"
+  ],
+  "capabilities": [
+    "click",
+    "close_page",
+    "drag",
+    "emulate",
+    "evaluate_script",
+    "fill",
+    "fill_form",
+    "get_console_message",
+    "get_css_styles",
+    "get_devtools_comments",
+    "get_network_request",
+    "handle_dialog",
+    "hover",
+    "lighthouse_audit",
+    "list_console_messages",
+    "list_network_requests",
+    "list_pages",
+    "navigate_page",
+    "new_page",
+    "open_devtools",
+    "performance_analyze_custom_track",
+    "performance_analyze_insight",
+    "performance_start_trace",
+    "performance_stop_trace",
+    "press_key",
+    "resize_page",
+    "resolve_devtools_comment",
+    "reveal_in_devtools",
+    "screencast_start",
+    "screencast_stop",
+    "select_page",
+    "set_logpoints",
+    "take_heapsnapshot",
+    "take_screenshot",
+    "take_snapshot",
+    "type_text",
+    "upload_file",
+    "wait_for"
+  ],
+  "toolCount": 38,
+  "install": {
+    "method": "npx",
+    "packageName": "chrome-devtools-mcp",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "chrome-devtools-mcp@1.17.0",
+      "--headless",
+      "--isolated",
+      "--no-usage-statistics",
+      "--no-performance-crux"
+    ]
+  },
+  "connection": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "chrome-devtools-mcp@1.17.0",
+      "--headless",
+      "--isolated",
+      "--no-usage-statistics",
+      "--no-performance-crux"
+    ]
+  }
+}
