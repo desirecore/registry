@@ -1,3 +1,3 @@
 # 使用 飞书官方 OpenAPI MCP
 
-参考[上游文档](https://github.com/larksuite/lark-openapi-mcp)。用隔离飞书应用测试时，先选只读文档工具和明确的身份模式，再验证授权与撤销。不要把 App Secret 或用户令牌写进共享目录或聊天。
+选一个已授权给应用的测试文档，使用 `docx_v1_document_rawContent` 读取正文。请勿为此条目添加无关权限。返回权限错误时先检查应用 scope 和文档访问范围。已用合成应用配置验证启动和只读工具发现，真实租户读取取决于所配权限。

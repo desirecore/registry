@@ -1,15 +1,16 @@
 {
   "id": "chinese-weather-mcp",
-  "name": "中文天气 MCP（社区）",
+  "name": "中文天气 MCP（Open-Meteo）",
   "type": "mcp",
-  "version": "1.0.2",
-  "author": "chenXming",
-  "description": "支持中文城市名的天气查询。固定包包含内置凭据回退，目前仅收录。",
+  "version": "2.5.8",
+  "author": "cmer81",
+  "description": "按中文地名查坐标，再查询天气、空气质量和历史气象数据。",
   "tags": [
     "天气",
+    "中文天气",
     "城市天气",
-    "预报",
-    "weather",
+    "空气质量",
+    "open-meteo",
     "mcp"
   ],
   "icon": "terminal",
@@ -17,9 +18,42 @@
     "windows"
   ],
   "capabilities": [
-    "weather_query"
+    "weather_forecast",
+    "weather_archive",
+    "air_quality",
+    "marine_weather",
+    "elevation",
+    "flood_forecast",
+    "geocoding",
+    "dwd_icon_forecast",
+    "gfs_forecast",
+    "meteofrance_forecast",
+    "ecmwf_forecast",
+    "jma_forecast",
+    "metno_forecast",
+    "gem_forecast",
+    "seasonal_forecast",
+    "climate_projection",
+    "ensemble_forecast"
   ],
   "connection": {
-    "transport": "stdio"
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "open-meteo-mcp-server@2.5.8"
+    ]
+  },
+  "toolCount": 17,
+  "install": {
+    "method": "npx",
+    "packageName": "open-meteo-mcp-server",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "open-meteo-mcp-server@2.5.8"
+    ]
   }
 }

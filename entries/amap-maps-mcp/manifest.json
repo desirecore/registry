@@ -4,7 +4,7 @@
   "type": "mcp",
   "version": "0.0.8",
   "author": "高德地图",
-  "description": "提供地点搜索、路线规划与地理编码。需要高德 Web 服务 Key，目前仅收录。",
+  "description": "地点搜索、地理编码和出行路线规划。安装前请配置高德 Web 服务 Key。",
   "tags": [
     "高德地图",
     "地点搜索",
@@ -19,12 +19,43 @@
     "windows"
   ],
   "capabilities": [
-    "poi_search",
-    "route_planning",
-    "geocoding",
-    "weather_query"
+    "maps_regeocode",
+    "maps_geo",
+    "maps_ip_location",
+    "maps_weather",
+    "maps_search_detail",
+    "maps_bicycling",
+    "maps_direction_walking",
+    "maps_direction_driving",
+    "maps_direction_transit_integrated",
+    "maps_distance",
+    "maps_text_search",
+    "maps_around_search"
   ],
   "connection": {
-    "transport": "stdio"
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@amap/amap-maps-mcp-server@0.0.8"
+    ],
+    "env": {
+      "AMAP_MAPS_API_KEY": "{{secrets.amap_maps_api_key}}"
+    }
+  },
+  "toolCount": 12,
+  "install": {
+    "method": "npx",
+    "packageName": "@amap/amap-maps-mcp-server",
+    "command": "npx",
+    "args": [
+      "--yes",
+      "--ignore-scripts",
+      "@amap/amap-maps-mcp-server@0.0.8"
+    ],
+    "env": {
+      "AMAP_MAPS_API_KEY": "{{secrets.amap_maps_api_key}}"
+    }
   }
 }

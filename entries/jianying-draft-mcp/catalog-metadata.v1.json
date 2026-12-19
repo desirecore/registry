@@ -9,29 +9,29 @@
     "defaultLocale": "zh-CN",
     "i18n": {
       "zh-CN": {
-        "name": "剪映草稿 MCP",
-        "summary": "按剪辑计划在本机生成可编辑的剪映草稿。需要设置素材和输出目录，目前仅收录。",
-        "description": "独立社区项目。输入为剪辑计划和本地素材，输出包含可编辑视频轨道与字幕。上游支持新建草稿和显式安装到剪映草稿目录。需要 Python 3.11–3.13、媒体探测组件与实际素材路径。Windows 上剪映打开、再编辑和导出仍待真机核实。"
+        "name": "剪映官方 MCP",
+        "summary": "在 Agent 中接入剪映，查本地项目、创作和预览。剪映客户端与账号授权由官方流程处理。",
+        "description": "剪映官网提供的本地 stdio 连接器。需要 Node.js 18.17 或更新版本及 npm。查询草稿与创作需同机有剪映，任务可能要求登录、系统授权、可用权益或用户确认。官方 jianying-create Skill 单独获取。"
       },
       "en-US": {
-        "name": "Jianying Draft MCP",
-        "summary": "Generate editable local Jianying drafts from a validated edit plan. Listing only pending target-machine validation.",
-        "description": "Independent community project. Uses an edit plan and local media. Produces editable video tracks and subtitles, with explicit draft installation into Jianying. Requires Python 3.11–3.13 and media probing. Opening, editing, and exporting in Jianying on Windows remain to be verified."
+        "name": "Jianying Official MCP",
+        "summary": "Connect Jianying to an Agent for local project discovery, creation, and previews. The app and account use the official authorization flow.",
+        "description": "Jianying’s official local stdio connector. Requires Node.js 18.17 or later and npm. Drafts and editing require Jianying on the same machine, with sign-in, platform permissions, entitlements, or confirmation as applicable. The official jianying-create Skill is distributed separately."
       }
     },
     "tags": [
       "剪映",
+      "剪映官方",
       "视频剪辑",
       "草稿",
-      "视频轨道",
-      "字幕",
-      "jianying",
+      "视频创作",
+      "capcut",
       "mcp"
     ]
   },
   "release": {
     "state": "known",
-    "version": "0.1.1",
+    "version": "0.8.118",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -44,7 +44,9 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -54,17 +56,19 @@
   },
   "provenance": {
     "content": {
-      "kind": "git",
-      "url": "https://github.com/Angelo236/jianying-draft-mcp",
-      "ref": "bbdc5b2bf8bc7d9ac2ec3184770fcfd8c6976731"
+      "kind": "package",
+      "url": "https://www.npmjs.com/package/@capcut/jianying-mcp",
+      "ref": "0.8.118",
+      "sha256": "963be3eff736594f6ea99419bcde277b51732de303bb549002b40b2a2160f8f8",
+      "path": "package"
     }
   },
   "governance": {
-    "availability": "listing-only",
+    "availability": "installable",
     "stewardship": "community",
     "license": {
       "state": "known",
-      "value": "Apache-2.0",
+      "value": "LicenseRef-Jianying-User-Agreement",
       "evidencePath": "LICENSE"
     },
     "redistribution": "source-pointer-only",
@@ -74,14 +78,22 @@
       "verified": true
     },
     "upstreamMaintainer": {
-      "name": "Angelo236",
-      "url": "https://github.com/Angelo236/jianying-draft-mcp",
+      "name": "剪映",
+      "url": "https://jianying.com/jianying-pc-mcp.md",
       "verified": true
     },
     "branding": {
       "relationship": "independent-listing",
       "nameUsage": "nominative",
       "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "0.8.118",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
@@ -95,13 +107,39 @@
   "spec": {
     "kind": "service",
     "protocol": "mcp",
-    "authType": "none",
+    "authType": "unknown",
     "capabilities": [
-      "probe_media",
-      "validate_draft_plan",
-      "create_draft",
-      "get_draft_status",
-      "install_draft"
-    ]
+      "claim_invite_reward",
+      "get_deeplink",
+      "preview_export_artifact",
+      "set_assistant",
+      "get_jianying_installation",
+      "install_jianying",
+      "list_projects",
+      "preview_video",
+      "export_video",
+      "show_task_interaction",
+      "show_client_update",
+      "show_client_install",
+      "get_jianying_login_state",
+      "video_card_action",
+      "interaction_card_action",
+      "video_card_player",
+      "create_project",
+      "open_project",
+      "get_jianying_state",
+      "submit_task",
+      "get_task",
+      "cancel_task",
+      "respond_interaction",
+      "open_and_submit_task",
+      "create_and_submit_task",
+      "resume_open_and_submit_task",
+      "set_editor_window_layout",
+      "get_agent_sessions",
+      "switch_agent_session",
+      "find_nodes"
+    ],
+    "toolCount": 30
   }
 }

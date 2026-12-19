@@ -9,27 +9,28 @@
     "defaultLocale": "zh-CN",
     "i18n": {
       "zh-CN": {
-        "name": "中文天气 MCP（社区）",
-        "summary": "支持中文城市名的天气查询。固定包包含内置凭据回退，目前仅收录。",
-        "description": "上游通过 OpenWeather 查询天气。已核对 1.0.2 发行物，其中含内置 API 凭据回退。应先由上游移除该回退并发布新版本，再核验用户密钥路径和中文查询。目录未提供启动或安装配置。"
+        "name": "中文天气 MCP（Open-Meteo）",
+        "summary": "按中文地名查坐标，再查询天气、空气质量和历史气象数据。",
+        "description": "本地 stdio 启动，需要 Node.js 22 或更新版本及 npm。中文地名和坐标会发送给 Open-Meteo。工具说明主要为英文。默认公开 API 适用于非商业使用。"
       },
       "en-US": {
-        "name": "Chinese Weather MCP",
-        "summary": "Weather lookup with Chinese city names. Listing only because the package includes an embedded credential fallback.",
-        "description": "Queries OpenWeather. The reviewed 1.0.2 package includes an embedded API credential fallback. A new release should remove the fallback before its user-key flow and Chinese queries can be verified. No launch configuration is provided."
+        "name": "Chinese Weather MCP (Open-Meteo)",
+        "summary": "Find coordinates from Chinese place names, then query weather, air quality, and historical data.",
+        "description": "Runs in local stdio with Node.js 22 or later and npm. Chinese place names and coordinates are sent to Open-Meteo. Tool descriptions are primarily English. Default public API is for non-commercial use."
       }
     },
     "tags": [
       "天气",
+      "中文天气",
       "城市天气",
-      "预报",
-      "weather",
+      "空气质量",
+      "open-meteo",
       "mcp"
     ]
   },
   "release": {
     "state": "known",
-    "version": "1.0.2",
+    "version": "2.5.8",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -42,7 +43,9 @@
       "state": "unknown"
     },
     "reviewedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-19",
+      "precision": "day"
     },
     "upstreamObservedAt": {
       "state": "known",
@@ -53,13 +56,14 @@
   "provenance": {
     "content": {
       "kind": "package",
-      "url": "https://www.npmjs.com/package/@chenxming/mcp-weather-server",
-      "ref": "1.0.2",
-      "sha256": "4acf0ae470a14e3825f835e969f76cdd3e53d16085476460bc395a04e9bc465a"
+      "url": "https://www.npmjs.com/package/open-meteo-mcp-server",
+      "ref": "2.5.8",
+      "sha256": "a8d91eb6d3d2ef038c24887f11227f7c0f569b6f739e97e31193163322deb7f1",
+      "path": "package"
     }
   },
   "governance": {
-    "availability": "listing-only",
+    "availability": "installable",
     "stewardship": "community",
     "license": {
       "state": "known",
@@ -73,14 +77,22 @@
       "verified": true
     },
     "upstreamMaintainer": {
-      "name": "chenXming",
-      "url": "https://github.com/chenXming/weather-mcp-server",
+      "name": "cmer81",
+      "url": "https://github.com/cmer81/open-meteo-mcp",
       "verified": true
     },
     "branding": {
       "relationship": "independent-listing",
       "nameUsage": "nominative",
       "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "noticePath": "THIRD_PARTY_NOTICES.md",
+      "reviewedRef": "2.5.8",
+      "reviewedAt": "2026-12-19",
+      "reviewedBy": "DesireCore Registry artifact and protocol review",
+      "upstreamEndorsed": false
     }
   },
   "compatibility": {
@@ -96,7 +108,24 @@
     "protocol": "mcp",
     "authType": "none",
     "capabilities": [
-      "weather_query"
-    ]
+      "weather_forecast",
+      "weather_archive",
+      "air_quality",
+      "marine_weather",
+      "elevation",
+      "flood_forecast",
+      "geocoding",
+      "dwd_icon_forecast",
+      "gfs_forecast",
+      "meteofrance_forecast",
+      "ecmwf_forecast",
+      "jma_forecast",
+      "metno_forecast",
+      "gem_forecast",
+      "seasonal_forecast",
+      "climate_projection",
+      "ensemble_forecast"
+    ],
+    "toolCount": 17
   }
 }
