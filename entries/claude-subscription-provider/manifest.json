@@ -28,7 +28,7 @@
       }
     ]
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "DesireCore",
   "description": "在 DesireCore 中使用本机 Claude Code 登录的算力插件。",
   "tags": [
@@ -54,7 +54,7 @@
   },
   "appRelease": {
     "schemaVersion": 1,
-    "releaseDigest": "0c7597bbbedb10fd37ec707a93e587eb943e8e0fdd9542cf087bb3ccbaff4b43",
+    "releaseDigest": "1498f0e56191d5f843c5fec50ac9d211eacc966f0eca0f2b6a6156ec58a9fd16",
     "manifestPath": "app-release.json",
     "definitionSource": "manifest",
     "requiredCapabilities": [
@@ -64,9 +64,9 @@
   },
   "source": {
     "kind": "release",
-    "url": "https://github.com/desirecore/claude-subscription-plugin/releases/download/v0.1.2/claude-subscription-0.1.2-desktop.zip",
-    "ref": "bd10f037a857f0abba1379ffc0a4b69a272bd2ae",
-    "sha256": "3a65a03bb8b4b419a0878aae4ea02dacb85520c1b2be2755e7450cf1b2f6c6e5"
+    "url": "https://github.com/desirecore/claude-subscription-plugin/releases/download/v0.1.3/claude-subscription-0.1.3-desktop.zip",
+    "ref": "081dbef16632b74ad4db7df68a7f28cfe9f6b688",
+    "sha256": "ac6a41a5aabc8d6112e09d8c46bdc3b78fbe5dbe365318759e706d9c78665490"
   },
   "requiredClientVersion": "10.0.217",
   "entrypoints": [],
@@ -95,8 +95,8 @@
   "compliance": {
     "licenseEvidencePath": "LICENSE",
     "noticePath": "LICENSE.upstream",
-    "reviewedRef": "bd10f037a857f0abba1379ffc0a4b69a272bd2ae",
-    "reviewedAt": "2026-12-04",
+    "reviewedRef": "081dbef16632b74ad4db7df68a7f28cfe9f6b688",
+    "reviewedAt": "2026-12-23",
     "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
     "upstreamEndorsed": false
   }

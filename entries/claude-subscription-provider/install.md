@@ -1,11 +1,11 @@
-# Claude 订阅 0.1.2
+# Claude 订阅 0.1.3
 
 目录材料对应固定应用release，上传、目录审阅和实例安装分别核验。
 
-- 来源：https://github.com/desirecore/claude-subscription-plugin/releases/download/v0.1.2/claude-subscription-0.1.2-desktop.zip
-- 固定来源ref：bd10f037a857f0abba1379ffc0a4b69a272bd2ae
-- 归档响应体SHA-256：3a65a03bb8b4b419a0878aae4ea02dacb85520c1b2be2755e7450cf1b2f6c6e5
-- releaseDigest：0c7597bbbedb10fd37ec707a93e587eb943e8e0fdd9542cf087bb3ccbaff4b43
+- 来源：https://github.com/desirecore/claude-subscription-plugin/releases/download/v0.1.3/claude-subscription-0.1.3-desktop.zip
+- 固定来源ref：081dbef16632b74ad4db7df68a7f28cfe9f6b688
+- 归档响应体SHA-256：ac6a41a5aabc8d6112e09d8c46bdc3b78fbe5dbe365318759e706d9c78665490
+- releaseDigest：1498f0e56191d5f843c5fec50ac9d211eacc966f0eca0f2b6a6156ec58a9fd16
 - 作者定义：app-release.json#/definition（内联）
 - 所需能力：app-authoring-v1, release
 
