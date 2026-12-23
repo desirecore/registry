@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "app",
+    "id": "code-sandbox"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "代码沙箱",
+        "summary": "让智能体在独立环境里运行 Python 和 Node.js 代码。",
+        "description": "支持 macOS、Windows 和 Linux。每个沙箱有自己的可读写目录，文件保留到下次运行，Python 和 Node.js 共用。沙箱里的代码看不到目录外的文件和本机环境变量，不能联网，也不能启动其他程序。启用后即可使用 Node.js，需要 Node.js 25 或更新版本。Python 使用 Monty 解释器，支持 Python 3 的子集，需要在插件设置里另外下载约 14 MiB 的运行环境，Windows ARM64 暂无该下载。Node.js 沙箱防误操作，不防恶意代码，不要用它运行来历不明的代码。"
+      }
+    },
+    "tags": [
+      "沙箱",
+      "Python",
+      "Node.js",
+      "代码执行"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.1.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "unknown"
+    },
+    "releasePublishedAt": {
+      "state": "unknown"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-23",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "unknown"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "release",
+      "url": "https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.0/code-sandbox-0.1.0.zip",
+      "ref": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
+      "sha256": "448db292559b3b9de5ef69c14b1f44aa2dcb0c81a21072fe713e40eab3b5b7b5"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry maintainers",
+      "url": "https://github.com/desirecore/registry"
+    },
+    "upstreamMaintainer": {
+      "name": "DesireCore",
+      "url": "https://github.com/desirecore/code-sandbox-plugin"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "licenseEvidencePath": "LICENSE",
+      "reviewedRef": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
+      "reviewedAt": "2026-12-23",
+      "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "macos",
+        "linux",
+        "windows"
+      ]
+    },
+    "requiredClientVersion": "10.0.226"
+  },
+  "spec": {
+    "kind": "app",
+    "category": "tools",
+    "productKind": "plugin",
+    "entrypointKinds": [],
+    "placementPolicy": {
+      "showInMyApps": false,
+      "allowNavPin": false,
+      "allowAgentBinding": false
+    },
+    "extension": {
+      "apiVersion": "1.0.0",
+      "hosts": [
+        "agent-service"
+      ],
+      "runtime": {
+        "kind": "service",
+        "protocol": "mcp",
+        "descriptorRef": {
+          "path": "runtime.json",
+          "sha256": "fdd0a1d33a4bfea444c88366f3784c240e4350cadcc0a54e9e00cfb88f5e435d"
+        }
+      },
+      "contributes": [
+        {
+          "id": "sandbox",
+          "point": "tools",
+          "contractVersion": 1,
+          "definitionRef": {
+            "path": "tools.json",
+            "sha256": "8c6ff6257d2590a40e21677e6036fdc1e678c4095e16c7f2b7bf87e634639aed"
+          }
+        }
+      ]
+    }
+  }
+}
