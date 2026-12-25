@@ -243,7 +243,8 @@ export function validateRegistry(repoRoot, options = {}) {
     }
     const entry = readJson(manifestPath, diagnostics)
     if (!entry) continue
-    diagnostics.push(...validateEntryExecutionRecords(root, entryDir, entry))
+    const { diagnostics: recordDiagnostics, canonicalSidecar } = validateEntryExecutionRecords(root, entryDir, entry)
+    diagnostics.push(...recordDiagnostics)
     for (const field of findStaticMetrics(entry)) {
       diagnostics.push(diagnostic('error', 'static-metric', relativeFile(root, manifestPath), '$.' + field, 'Dynamic metrics must not be published as static data'))
     }
@@ -272,7 +273,8 @@ export function validateRegistry(repoRoot, options = {}) {
       continue
     }
     counts.sidecars += 1
-    const sidecar = readJson(sidecarPath, diagnostics)
+    // A record-bound sidecar has already gone through the bounded reader.
+    const sidecar = canonicalSidecar === undefined ? readJson(sidecarPath, diagnostics) : canonicalSidecar
     if (!sidecar) continue
     const sidecarRelative = relativeFile(root, sidecarPath)
     if (sidecarSchema !== null) diagnostics.push(...schemaDiagnostics(sidecar, sidecarSchema, sidecarRelative))

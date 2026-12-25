@@ -344,7 +344,7 @@ for (const directoryEntry of await readdir(entriesRoot, { withFileTypes: true })
   }
   const manifest = await readJson(manifestPath)
   if (!manifest) continue
-  addExecutionRecordErrors(validateEntryExecutionRecords(repositoryRoot, entryDirectory, manifest))
+  addExecutionRecordErrors(validateEntryExecutionRecords(repositoryRoot, entryDirectory, manifest).diagnostics)
   for (const field of findStaticMetrics(manifest)) {
     addError(`entries/${directoryEntry.name}/manifest.json: dynamic field ${field} cannot be published as static data`)
   }

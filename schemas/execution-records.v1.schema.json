@@ -80,7 +80,7 @@
         "environment": { "$ref": "#/definitions/environment" },
         "events": {
           "type": "array",
-          "minItems": 4,
+          "minItems": 3,
           "maxItems": 24,
           "items": { "$ref": "#/definitions/event" }
         }
