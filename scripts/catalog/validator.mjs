@@ -5,6 +5,7 @@ import { validateJsonSchema } from './json-schema.mjs'
 import { findStaticMetrics } from './static-metadata.mjs'
 import { MCP_PACKAGE_REVIEWER, validateMcpPackageReview } from './automated-mcp-review.mjs'
 import { validateApplicationContract } from './application-contract.mjs'
+import { validateEntryExecutionRecords, validateExecutionRecordLocations } from './execution-records.mjs'
 import { AUTHORED_ENTRY_SCHEMA_FILENAME, isApplicationEntry, isAuthoredRegistryEntry, withMcpDataDirectory } from './entry-schema.mjs'
 
 export const CATALOG_SIDECAR_FILENAME = 'catalog-metadata.v1.json'
@@ -213,7 +214,7 @@ function relativeFile(root, file) {
 
 export function validateRegistry(repoRoot, options = {}) {
   const root = resolve(repoRoot)
-  const diagnostics = []
+  const diagnostics = validateExecutionRecordLocations(root)
   const manifestFile = join(root, 'manifest.json')
   const schemaVersionFile = join(root, 'SCHEMA_VERSION')
   const rootSchema = readSchema(join(root, 'schemas', 'registry-manifest.v3.schema.json'), diagnostics)
@@ -242,6 +243,8 @@ export function validateRegistry(repoRoot, options = {}) {
     }
     const entry = readJson(manifestPath, diagnostics)
     if (!entry) continue
+    const { diagnostics: recordDiagnostics, canonicalSidecar } = validateEntryExecutionRecords(root, entryDir, entry)
+    diagnostics.push(...recordDiagnostics)
     for (const field of findStaticMetrics(entry)) {
       diagnostics.push(diagnostic('error', 'static-metric', relativeFile(root, manifestPath), '$.' + field, 'Dynamic metrics must not be published as static data'))
     }
@@ -270,7 +273,8 @@ export function validateRegistry(repoRoot, options = {}) {
       continue
     }
     counts.sidecars += 1
-    const sidecar = readJson(sidecarPath, diagnostics)
+    // A record-bound sidecar has already gone through the bounded reader.
+    const sidecar = canonicalSidecar === undefined ? readJson(sidecarPath, diagnostics) : canonicalSidecar
     if (!sidecar) continue
     const sidecarRelative = relativeFile(root, sidecarPath)
     if (sidecarSchema !== null) diagnostics.push(...schemaDiagnostics(sidecar, sidecarSchema, sidecarRelative))
