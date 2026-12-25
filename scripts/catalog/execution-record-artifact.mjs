@@ -1,7 +1,5 @@
 // Publication evidence only. Verify the declared launch selectors, not installed bytes.
 const SHA256 = /^[a-f0-9]{64}$/iu
-const GIT_COMMIT = /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/iu
-const CONTENT_DIGEST = /^sha256:[a-f0-9]{64}$/iu
 const NPM_NAME = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u
 const NPM_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u
 const NPM_OPTIONS = new Set(['-y', '--yes', '--ignore-scripts', '--registry=https://registry.npmjs.org', '--registry=https://registry.npmjs.org/'])
@@ -100,9 +98,6 @@ function fixedPackage(content, manifest) {
 }
 
 export function hasFixedExecutionRecordArtifact(content, manifest) {
-  if (typeof content?.ref !== 'string' || typeof content.sha256 !== 'string' || !SHA256.test(content.sha256)) return false
-  if (content.kind === 'git') return GIT_COMMIT.test(content.ref)
-  if (content.kind === 'container') return CONTENT_DIGEST.test(content.ref)
-  if (content.kind === 'package') return fixedPackage(content, manifest)
-  return false
+  return content?.kind === 'package' && typeof content.ref === 'string' &&
+    typeof content.sha256 === 'string' && SHA256.test(content.sha256) && fixedPackage(content, manifest)
 }

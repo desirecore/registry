@@ -33,9 +33,9 @@ function diagnostic(code, file, path, message) {
 
 export function executionRecordIndexInvocation(root, environment = process.env) {
   // Inspect this checkout's index, without inherited Git config/paths or a
-  // configured fsmonitor program. Keep other process settings intact.
+  // configured fsmonitor program. Older Git treats "false" as a hook path.
   return {
-    args: ['--no-optional-locks', '-c', 'core.fsmonitor=false', 'ls-files', '--stage', '-z', '--', ':(glob)**/' + EXECUTION_RECORDS_FILENAME],
+    args: ['--no-optional-locks', '-c', 'core.fsmonitor=', 'ls-files', '--stage', '-z', '--', ':(glob)**/' + EXECUTION_RECORDS_FILENAME],
     options: {
       cwd: root,
       encoding: 'utf8',
@@ -157,7 +157,7 @@ function subjectIssue(subject, entryDir, manifest, sidecar) {
   }
   const content = sidecar.provenance?.content
   if (!hasFixedExecutionRecordArtifact(content, manifest)) {
-    return ['$.subject', '实测记录需要可核对的固定内容 ref、SHA-256 和一致的包启动选择器']
+    return ['$.subject', 'V1 实测记录只支持包类型 MCP，须同时核对固定版本、内容 ref、SHA-256 和包启动选择器']
   }
   if (subject.contentRef !== content.ref) return ['$.subject.contentRef', '内容 ref 必须与 canonical sidecar 完全一致']
   if (subject.contentSha256 !== content.sha256.toLowerCase()) {

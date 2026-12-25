@@ -256,7 +256,7 @@ test('the index subprocess disables fsmonitor and locks and drops inherited Git 
     git_work_tree: 'fixture-work-tree',
   }
   const { args, options } = executionRecordIndexInvocation(repoRoot, environment)
-  assert.deepEqual(args.slice(0, 4), ['--no-optional-locks', '-c', 'core.fsmonitor=false', 'ls-files'])
+  assert.deepEqual(args.slice(0, 4), ['--no-optional-locks', '-c', 'core.fsmonitor=', 'ls-files'])
   assert.equal(options.cwd, repoRoot)
   assert.deepEqual(options.env, { PATH: 'fixture-path', LANG: 'C' })
   assert.equal(environment.GIT_CONFIG_COUNT, '1')
@@ -342,11 +342,6 @@ test('binds the entry, MCP type, known release, fixed ref and canonical digest',
     [(r, c) => { c.provenance.content.ref = r.subject.contentRef = 'latest' }, 'subject'],
     [(r, c) => { c.provenance.content.ref = r.subject.contentRef = '^1.2.3' }, 'subject'],
     [(r, c) => { c.provenance.content.ref = r.subject.contentRef = '1.2' }, 'subject'],
-    [(r, c) => { c.provenance.content.kind = 'git'; c.provenance.content.ref = r.subject.contentRef = 'refs/heads/main' }, 'subject'],
-    [(r, c) => { c.provenance.content.kind = 'git'; c.provenance.content.ref = r.subject.contentRef = 'a'.repeat(40) }, null],
-    [(r, c) => { c.provenance.content.kind = 'container'; c.provenance.content.ref = r.subject.contentRef = 'sha256:' + digest }, null],
-    [(r, c) => { c.provenance.content.kind = 'container'; c.provenance.content.ref = r.subject.contentRef = 'v1.2.3' }, 'subject'],
-    ...['release', 'web', 'zip'].map((kind) => [(_r, c) => { c.provenance.content.kind = kind }, 'subject']),
   ]
   for (const [change, code] of changes) {
     const r = fixtureRecord()
@@ -364,6 +359,53 @@ test('binds the entry, MCP type, known release, fixed ref and canonical digest',
   const elsewhere = join(f.root, 'entries', 'wrong-parent')
   renameSync(f.entryDir, elsewhere)
   validateWithBoth(f.root, 'execution-records-subject')
+})
+
+test('a full Git ref or image digest cannot relabel otherwise valid npx record evidence', (t) => {
+  const f = fixture(t)
+  writeJson(f.recordPath, fixtureRecord())
+  assertRecord(f)
+  for (const [kind, ref] of [['git', 'a'.repeat(40)], ['container', 'sha256:' + digest]]) {
+    const record = fixtureRecord()
+    const sidecar = fixtureSidecar()
+    Object.assign(sidecar.provenance.content, { kind, ref })
+    record.subject.contentRef = ref
+    writeJson(f.recordPath, record)
+    writeJson(f.sidecarPath, sidecar)
+    assert.match(assertRecord(f, 'subject')[0].message, /只支持包类型 MCP/u)
+  }
+})
+
+test('fixed non-package launch forms retain their catalog validation without a V1 record', (t) => {
+  const f = fixture(t)
+  const commit = 'd'.repeat(40)
+  const image = 'sha256:' + digest
+  const source = 'https://example.invalid/fixture'
+  const cases = [
+    { kind: 'git', ref: commit, url: source + '.git', method: 'uvx',
+      args: ['--from', 'git+' + source + '.git@' + commit, entryId] },
+    { kind: 'container', ref: image, url: source, method: 'docker',
+      args: ['run', '-i', '--rm', 'registry.example.invalid/fixture@' + image] },
+    ...['release', 'web', 'zip'].map((kind) => {
+      const url = source + '/releases/' + version + '/fixed.zip'
+      return { kind, ref: version, url, method: 'binary', args: ['--artifact', url, '--sha256', digest] }
+    }),
+  ]
+  for (const { kind, ref, url, method, args } of cases) {
+    const sidecar = fixtureSidecar()
+    sidecar.provenance.content = { kind, ref, url, sha256: digest }
+    writeJson(f.sidecarPath, sidecar)
+    f.manifest.install = { method, command: method, args }
+    f.manifest.connection = { transport: 'stdio', command: method, args }
+    writeJson(f.manifestPath, f.manifest)
+    const record = fixtureRecord()
+    record.subject.contentRef = ref
+    const withoutRecord = validateWithBoth(f.root)
+    writeJson(f.recordPath, record)
+    validateWithBoth(f.root, 'execution-records-subject')
+    rmSync(f.recordPath)
+    assert.deepEqual(validateWithBoth(f.root), withoutRecord)
+  }
 })
 
 function writePackageFixture(f, method, name, release, installArgs, connectionArgs = installArgs, ref = release) {
