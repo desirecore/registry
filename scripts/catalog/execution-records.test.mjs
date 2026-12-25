@@ -1,0 +1,358 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { EXECUTION_RECORDS_FILENAME, validateEntryExecutionRecords } from './execution-records.mjs'
+
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
+const entryId = 'fixture-only-mcp'
+const version = '1.2.3'
+const digest = 'ab'.repeat(32)
+const excerpt = (text) => ({ state: 'selected', text })
+const omitted = { state: 'omitted' }
+
+const writeJson = (file, value) => writeFileSync(file, JSON.stringify(value, null, 2) + '\n')
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
+
+function fixtureManifest() {
+  return {
+    id: entryId, type: 'mcp', name: 'Synthetic MCP fixture', version,
+    description: 'Fixture only', author: 'Fixture', tags: ['fixture'], icon: 'terminal',
+    platformSupport: ['linux'], capabilities: ['read'], toolCount: 1,
+    install: { method: 'npx', packageName: 'fixture-only-mcp', command: 'npx', args: ['-y', 'fixture-only-mcp@1.2.3'] },
+    connection: { transport: 'stdio', command: 'npx', args: ['-y', 'fixture-only-mcp@1.2.3'] },
+  }
+}
+
+function fixtureSidecar() {
+  return {
+    schemaVersion: 1,
+    identity: { kind: 'service', id: entryId },
+    presentation: {
+      defaultLocale: 'zh-CN',
+      i18n: { 'zh-CN': { name: 'Synthetic MCP fixture', summary: 'Fixture only' } },
+      tags: ['fixture'],
+    },
+    release: { state: 'known', version, versionScheme: 'semver' },
+    timestamps: {
+      catalogUpdatedAt: { state: 'unknown' }, releasePublishedAt: { state: 'unknown' },
+      reviewedAt: { state: 'unknown' }, upstreamObservedAt: { state: 'unknown' },
+    },
+    provenance: { content: { kind: 'package', url: 'https://example.invalid/fixture.tgz', ref: version, sha256: digest } },
+    governance: { availability: 'listing-only', license: { state: 'unknown' }, redistribution: 'verify-package-terms' },
+    compatibility: { platforms: { state: 'known', values: ['linux'] } },
+    spec: { kind: 'service', protocol: 'mcp', capabilities: ['read'], toolCount: 1 },
+  }
+}
+
+function fixtureRecord() {
+  return {
+    schemaVersion: 1,
+    subject: { entryId, protocol: 'mcp', releaseVersion: version, contentRef: version, contentSha256: digest },
+    samples: [{
+      id: 'fixture-only', title: '合成测试，不是实测', locale: 'zh-Hans-CN', recordedDate: '2024-02-29',
+      environment: { platform: 'linux', clientVersion: '0.0.0-test', transport: 'stdio' },
+      events: [
+        { type: 'user', body: excerpt('Fixture request') },
+        { type: 'tool_call', call: 1, name: 'fixture.echo', input: { ...omitted } },
+        { type: 'tool_result', call: 1, dispatch: 'responded', outcome: 'reported_success', output: excerpt('Fixture reply') },
+        { type: 'assistant', body: excerpt('Fixture answer') },
+      ],
+    }],
+  }
+}
+
+function fixture(t, { legacy = false } = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'registry-execution-records-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  cpSync(join(repoRoot, 'schemas'), join(root, 'schemas'), { recursive: true })
+  cpSync(join(repoRoot, 'SCHEMA_VERSION'), join(root, 'SCHEMA_VERSION'))
+  const registry = readJson(join(repoRoot, 'manifest.json'))
+  registry.stats = { totalEntries: 1, dockerApps: 0, mcpServices: 1, httpApis: 0, externalIntegrations: 0 }
+  registry.catalogMetadata.required = !legacy
+  writeJson(join(root, 'manifest.json'), registry)
+  const entryDir = join(root, 'entries', entryId)
+  mkdirSync(entryDir, { recursive: true })
+  const manifest = fixtureManifest()
+  const manifestPath = join(entryDir, 'manifest.json')
+  writeJson(manifestPath, manifest)
+  const sidecarPath = join(entryDir, 'catalog-metadata.v1.json')
+  if (!legacy) writeJson(sidecarPath, fixtureSidecar())
+  return { root, entryDir, manifest, manifestPath, sidecarPath, recordPath: join(entryDir, EXECUTION_RECORDS_FILENAME) }
+}
+
+const validators = [
+  { name: 'legacy CLI', path: join(repoRoot, 'scripts/validate-registry.mjs'), args: [] },
+  { name: 'catalog CLI', path: join(repoRoot, 'scripts/catalog/validate-registry.mjs'), args: ['--json'] },
+]
+
+function validateWithBoth(root, expectedCode) {
+  return validators.map(({ name, path, args }) => {
+    const { status, stdout, stderr } = spawnSync(process.execPath, [path, '--root', root, ...args], { encoding: 'utf8' })
+    assert.equal(status, expectedCode ? 1 : 0, name + '\n' + stdout + '\n' + stderr)
+    if (expectedCode) assert.ok((stdout + stderr).includes(expectedCode), name + '\n' + stdout + '\n' + stderr)
+    return name === 'catalog CLI' ? JSON.parse(stdout) : stdout.trim()
+  })
+}
+
+function assertRecord(f, code) {
+  const errors = validateEntryExecutionRecords(f.root, f.entryDir, f.manifest)
+  assert.deepEqual(errors.map((item) => item.code), code ? ['execution-records-' + code] : [], JSON.stringify(errors))
+  return errors
+}
+
+test('both CLIs preserve legacy fallback when no execution record or sidecar exists', (t) => {
+  const f = fixture(t, { legacy: true })
+  const [legacy, catalog] = validateWithBoth(f.root)
+  assert.match(legacy, /1 entries .*1 MCP/u)
+  assert.equal(catalog.counts.legacyOnly, 1)
+  assert.equal(catalog.warnings[0]?.code, 'missing-sidecar')
+})
+
+test('both CLIs accept a synthetic record without changing root bytes or entry statistics', (t) => {
+  const f = fixture(t)
+  const rootBytes = readFileSync(join(f.root, 'manifest.json'))
+  const before = validateWithBoth(f.root)
+  writeJson(f.recordPath, fixtureRecord())
+  const after = validateWithBoth(f.root)
+  assert.deepEqual(after, before)
+  assert.deepEqual(readFileSync(join(f.root, 'manifest.json')), rootBytes)
+})
+
+test('a version upgrade rejects an old bound record in both CLIs until the author removes or replaces it', (t) => {
+  const f = fixture(t)
+  const stale = fixtureRecord()
+  writeJson(f.recordPath, stale)
+  f.manifest.version = '1.2.4'
+  writeJson(f.manifestPath, f.manifest)
+  const canonical = fixtureSidecar()
+  canonical.release.version = '1.2.4'
+  canonical.provenance.content.ref = '1.2.4'
+  canonical.provenance.content.sha256 = 'cd'.repeat(32)
+  writeJson(f.sidecarPath, canonical)
+  validateWithBoth(f.root, 'execution-records-subject')
+  assert.deepEqual(readJson(f.recordPath), stale)
+  rmSync(f.recordPath)
+  validateWithBoth(f.root)
+  Object.assign(stale.subject, { releaseVersion: '1.2.4', contentRef: '1.2.4', contentSha256: 'cd'.repeat(32) })
+  writeJson(f.recordPath, stale)
+  validateWithBoth(f.root)
+})
+
+test('one sample supports concurrent calls, rejected and unconfirmed calls, multiple turns, and observed-text states', (t) => {
+  const f = fixture(t)
+  const r = fixtureRecord()
+  const first = r.samples[0]
+  first.events = [
+    { type: 'user', body: excerpt('Fixture\n\t公开选择') },
+    { type: 'tool_call', call: 1, name: 'fixture.echo', input: { state: 'redacted-truncated', text: '[fixture]' } },
+    { type: 'tool_call', call: 2, name: 'fixture.second', input: excerpt('fixture') },
+    { type: 'tool_approval', call: 2, decision: 'rejected' },
+    { type: 'tool_approval', call: 1, decision: 'approved' },
+    { type: 'tool_result', call: 1, dispatch: 'responded', outcome: 'reported_error', output: { state: 'truncated', text: 'fixture response' } },
+    { type: 'tool_result', call: 2, dispatch: 'blocked', outcome: 'not_run', output: omitted },
+    { type: 'assistant', body: excerpt('Fixture answer') },
+    { type: 'user', body: { state: 'redacted', text: '[fixture]' } },
+    { type: 'tool_call', call: 3, name: 'fixture.third', input: omitted },
+    { type: 'tool_result', call: 3, dispatch: 'unconfirmed', outcome: 'unknown', output: omitted },
+    { type: 'assistant', body: excerpt('Fixture status only') },
+  ]
+  r.samples.push({ ...fixtureRecord().samples[0], id: 'second-fixture' }, { ...fixtureRecord().samples[0], id: 'third-fixture' })
+  const sidecar = fixtureSidecar()
+  sidecar.provenance.content.sha256 = digest.toUpperCase()
+  writeJson(f.sidecarPath, sidecar)
+  writeJson(f.recordPath, r)
+  assertRecord(f)
+})
+
+test('checks the 64 KiB original byte limit and counts Unicode text by code point', (t) => {
+  const f = fixture(t)
+  const r = fixtureRecord()
+  r.samples[0].events[0].body.text = '😀'.repeat(4096)
+  const valid = Buffer.from(JSON.stringify(r))
+  const whitespace = Buffer.alloc(64 * 1024 - valid.length, 0x20)
+  writeFileSync(f.recordPath, Buffer.concat([valid, whitespace]))
+  assertRecord(f)
+  writeFileSync(f.recordPath, Buffer.concat([valid, whitespace, Buffer.from(' ')]))
+  assertRecord(f, 'size')
+  r.samples[0].events[0].body.text += '😀'
+  writeJson(f.recordPath, r)
+  assertRecord(f, 'schema')
+})
+
+test('rejects symlinks including dangling links, directories, and Git LFS pointers', (t) => {
+  const f = fixture(t)
+  if (process.platform !== 'win32') {
+    const ordinary = join(f.root, 'fixture-data.json')
+    writeJson(ordinary, fixtureRecord())
+    symlinkSync(ordinary, f.recordPath)
+    assertRecord(f, 'file-type')
+    rmSync(f.recordPath)
+    rmSync(ordinary)
+    symlinkSync(ordinary, f.recordPath)
+    assertRecord(f, 'file-type')
+    rmSync(f.recordPath)
+  }
+  mkdirSync(f.recordPath)
+  assertRecord(f, 'file-type')
+  rmSync(f.recordPath, { recursive: true })
+  writeFileSync(f.recordPath, 'version https://git-lfs.github.com/spec/v1\noid sha256:' + digest + '\nsize 2048\n')
+  assertRecord(f, 'file-type')
+})
+
+test('both CLIs reject an indexed gitlink even with no mounted file and reject tracked misplaced records', (t) => {
+  const f = fixture(t)
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: f.root, encoding: 'utf8' })
+    assert.equal(result.status, 0, result.stderr)
+  }
+  git('init', '-q')
+  git('update-index', '--add', '--cacheinfo', '160000,' + '1'.repeat(40) + ',entries/' + entryId + '/' + EXECUTION_RECORDS_FILENAME)
+  validateWithBoth(f.root, 'execution-records-file-type')
+  git('update-index', '--force-remove', '--', 'entries/' + entryId + '/' + EXECUTION_RECORDS_FILENAME)
+  const misplaced = join(f.root, 'elsewhere')
+  mkdirSync(misplaced)
+  writeJson(join(misplaced, EXECUTION_RECORDS_FILENAME), fixtureRecord())
+  git('add', '--', 'elsewhere')
+  validateWithBoth(f.root, 'execution-records-location')
+})
+
+test('rejects malformed bytes, BOM, equivalent duplicate keys, surrogate fragments and C0/C1 controls', (t) => {
+  const f = fixture(t)
+  const valid = JSON.stringify(fixtureRecord())
+  const cases = [
+    [Buffer.concat([Buffer.from(valid.slice(0, -1)), Buffer.from([0xc0, 0xaf]), Buffer.from('}')]), 'encoding'],
+    [Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from(valid)]), 'encoding'],
+    ['{"schemaVersion":1,"schemaVersion":1,' + valid.slice(1), 'json'],
+    ['{"schema\\u0056ersion":1,' + valid.slice(1), 'json'],
+    [valid.replace('"call":1', '"ca\\u006cl":1,"call":1'), 'json'],
+    [valid.replace('Fixture request', '\\uD834'), 'json'],
+    [valid.replace('Fixture request', '\\udf06'), 'json'],
+    [valid.replace('Fixture request', '\\u001b'), 'json'],
+    [valid.replace('Fixture request', '\\u007f'), 'json'],
+    [valid.replace('Fixture request', '\\u0085'), 'json'],
+    [valid.replace('Fixture request', '\\r'), 'json'],
+    [valid.replace('0.0.0-test', '0.0.0\\t-test'), 'schema'],
+    ['{\n"syntax": "SYNTHETIC-RAW-NEVER-REPORT"', 'json'],
+  ]
+  for (const [value, code] of cases) {
+    writeFileSync(f.recordPath, value)
+    assert.doesNotMatch(JSON.stringify(assertRecord(f, code)), /SYNTHETIC-RAW-NEVER-REPORT/u)
+  }
+})
+
+test('binds the entry, MCP type, known release, fixed ref and canonical digest', (t) => {
+  const f = fixture(t)
+  const changes = [
+    [(r) => { r.subject.entryId = 'different-mcp' }, 'subject'],
+    [(r) => { r.subject.protocol = 'http' }, 'schema'],
+    [(r) => { r.subject.releaseVersion = '1.2.4' }, 'subject'],
+    [(r) => { r.subject.contentRef = 'v1.2.3' }, 'subject'],
+    [(r) => { r.subject.contentSha256 = '0'.repeat(64) }, 'subject'],
+    [(r) => { r.subject.contentSha256 = digest.toUpperCase() }, 'schema'],
+    [(_r, c) => { c.identity.id = 'different-mcp' }, 'subject'],
+    [(_r, c) => { c.spec.protocol = 'http'; c.spec.authType = 'unknown' }, 'subject'],
+    [(_r, c) => { c.release = { state: 'unknown' } }, 'subject'],
+    [(_r, c) => { delete c.provenance.content.ref }, 'subject'],
+    [(_r, c) => { delete c.provenance.content.sha256 }, 'subject'],
+    [(_r, c) => { c.provenance.content.url = 'not-a-uri' }, 'subject'],
+    [(_r, _c, m) => { m.type = 'http-api' }, 'subject'],
+    [(r, c) => { c.provenance.content.ref = r.subject.contentRef = 'latest' }, 'subject'],
+    [(r, c) => { c.provenance.content.ref = r.subject.contentRef = '^1.2.3' }, 'subject'],
+    [(r, c) => { c.provenance.content.ref = r.subject.contentRef = '1.2' }, 'subject'],
+    [(r, c) => { c.provenance.content.kind = 'git'; c.provenance.content.ref = r.subject.contentRef = 'refs/heads/main' }, 'subject'],
+    [(r, c) => { c.provenance.content.kind = 'git'; c.provenance.content.ref = r.subject.contentRef = 'a'.repeat(40) }, null],
+  ]
+  for (const [change, code] of changes) {
+    const r = fixtureRecord()
+    const c = fixtureSidecar()
+    Object.assign(f.manifest, fixtureManifest())
+    change(r, c, f.manifest)
+    writeJson(f.recordPath, r)
+    writeJson(f.sidecarPath, c)
+    assertRecord(f, code)
+  }
+  writeJson(f.recordPath, fixtureRecord())
+  rmSync(f.sidecarPath)
+  assertRecord(f, 'subject')
+  writeJson(f.sidecarPath, fixtureSidecar())
+  const elsewhere = join(f.root, 'entries', 'wrong-parent')
+  renameSync(f.entryDir, elsewhere)
+  validateWithBoth(f.root, 'execution-records-subject')
+})
+
+test('schema closes every object and bounds samples, text, event array and metadata', (t) => {
+  const f = fixture(t)
+  const changes = [
+    (r) => { r.verified = true },
+    (r) => { r.subject.sourceId = 'fixture-source' },
+    (r) => { r.subject.catalogCommit = '0'.repeat(40) },
+    (r, s) => { s.environment.accountId = 'fixture-account' },
+    (r, s) => { s.attachment = 'https://example.invalid/attachment' },
+    (r, s) => { s.events[2].url = 'https://example.invalid/receipt' },
+    (r, s) => { s.events[0].body.rawPrompt = 'fixture only' },
+    (r, s) => { s.events[1].input.text = 'omitted cannot carry text' },
+    (r, s) => { s.events[0].body = omitted },
+    (r, s) => { s.events[3].body = omitted },
+    (r, s) => { s.id = '-fixture' },
+    (r, s) => { s.id = 'f'.repeat(65) },
+    (r, s) => { s.title = 'a'.repeat(121) },
+    (r, s) => { s.locale = 'zh_CN' },
+    (r, s) => { s.environment.platform = 'web' },
+    (r, s) => { s.environment.transport = 'socket' },
+    (r, s) => { s.environment.clientVersion = '1'.repeat(81) },
+    (r, s) => { s.events[1].name = 'tool/forbidden' },
+    (r, s) => { s.events[1].name = 'x'.repeat(129) },
+    (r, s) => { s.events[1].call = 25 },
+    (r, s) => { s.events.pop() },
+    (r, s) => { s.events.push(...Array(21).fill(s.events.at(-1))) },
+    (r, s) => { r.samples = Array(4).fill(s) },
+    (r) => { r.samples = [] },
+    (_r, s) => { s.events[2].outcome = 'not_run' },
+    (_r, s) => { Object.assign(s.events[2], { dispatch: 'blocked', outcome: 'not_run' }) },
+    (_r, s) => { Object.assign(s.events[2], { dispatch: 'unconfirmed', outcome: 'reported_error', output: omitted }) },
+  ]
+  for (const change of changes) {
+    const r = fixtureRecord()
+    change(r, r.samples[0])
+    writeJson(f.recordPath, r)
+    assertRecord(f, 'schema')
+  }
+  const invalidDate = fixtureRecord()
+  invalidDate.samples[0].recordedDate = '2025-02-29'
+  writeJson(f.recordPath, invalidDate)
+  assertRecord(f, 'date')
+  const repeated = fixtureRecord()
+  repeated.samples.push(repeated.samples[0])
+  writeJson(f.recordPath, repeated)
+  assertRecord(f, 'sample-id')
+})
+
+test('requires chronological, contiguous call, approval and result pairs', (t) => {
+  const f = fixture(t)
+  const approval = { type: 'tool_approval', call: 1, decision: 'approved' }
+  const cases = [
+    (e) => { [e[0], e[1]] = [e[1], e[0]] },
+    (e) => { [e[2], e[3]] = [e[3], e[2]] },
+    (e) => { e.splice(1, 2, e[0], e[3]) },
+    (e) => { e[1].call = 2 },
+    (e) => { e.splice(2, 0, e[1]) },
+    (e) => { e.splice(2, 0, { ...approval, call: 2 }) },
+    (e) => { e.splice(2, 0, approval, approval) },
+    (e) => { e.splice(3, 0, approval) },
+    (e) => { e.splice(3, 0, e[2]) },
+    (e) => { e.splice(2, 0, e[0]) },
+    (e) => { e.splice(2, 1, e[3]) },
+    (e) => { e.splice(2, 0, { ...approval, decision: 'rejected' }) },
+  ]
+  for (const change of cases) {
+    const r = fixtureRecord()
+    change(r.samples[0].events)
+    writeJson(f.recordPath, r)
+    assertRecord(f, 'sequence')
+  }
+  validateWithBoth(f.root, 'execution-records-sequence')
+})

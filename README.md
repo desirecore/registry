@@ -269,6 +269,47 @@ validator 拒绝；受信 Provider 身份只能由客户端同步器注入。
 同一 ref 的审核记录时，`availability` 才能写 `installable`。Git 分支名、`latest`、浮动包版本或
 缺少 SHA-256 的制品只能保持 `listing-only`。
 
+### MCP 实测记录（可选）
+
+开发者可选择在 MCP 条目旁提交脱敏的对话片段，固定路径为 `entries/<id>/execution-records.v1.json`。文件最多 64 KiB，以无 BOM 的严格 UTF-8 保存为普通 JSON，按 [V1 Schema](schemas/execution-records.v1.schema.json) 校验。条目目录、`manifest.json` 和 `catalog-metadata.v1.json` 必须共同指向同一 MCP。记录的 `subject` 绑定该条目、已知发布版本和 `provenance.content` 的固定 ref 与摘要，记录的 SHA-256 使用小写。每份文件保存 1–3 个具有独立 ID 的样本，各有真实记录日期、环境和按时间排列的 4–24 条事件。
+
+先选择获准公开的最少文字并脱敏。正文使用 `selected`、`redacted`、`truncated` 或 `redacted-truncated`，工具的输入和输出还可以用 `omitted`。删除密钥、个人信息、内部标识、原始提示及文件路径。提交结构没有来源身份、官方认证、外链或附件字段，Registry 来源和提交版本由受信目录上下文提供。后续展示应将样本中的所有文字当作纯文本。
+
+每个样本以用户消息开头，以助手消息结尾。按声明顺序从 1 编号，至少记录一次实际声明的目标调用，每个调用需要一条结果摘要。并行调用可交错，下一条用户消息前须收齐上一轮的结果摘要。审批只在确实观察到时记录。仅在观察到同一工具的实际 MCP 响应时填写 `responded`。确认没有执行时填 `blocked` / `not_run`，证据不足时填 `unconfirmed` / `unknown`，两种情况下输出均为 `omitted`。审批通过、开始事件和错误封套本身不足以证明实际响应或业务成功。
+
+这是开发者自测与脱敏节选。CI 的验收范围是结构、顺序和发布绑定，业务事实由作者据实填写。发布版本、ref 或摘要改变后，旧记录会校验失败。作者须在同一个 PR 中移除旧记录或换成新版本的实际记录。更新机器人继续按原有门禁和草稿流程处理，记录需由作者负责更新。
+
+以下示例仅用于测试字段结构，使用虚构条目和数据，不能作为正式条目的实测记录提交。
+
+```json
+{
+  "schemaVersion": 1,
+  "subject": {
+    "entryId": "fixture-only-mcp",
+    "protocol": "mcp",
+    "releaseVersion": "1.2.3",
+    "contentRef": "1.2.3",
+    "contentSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "samples": [
+    {
+      "id": "fixture-only",
+      "title": "合成测试：审批拒绝",
+      "locale": "zh-CN",
+      "recordedDate": "2026-01-01",
+      "environment": { "platform": "linux", "clientVersion": "0.0.0-test", "transport": "stdio" },
+      "events": [
+        { "type": "user", "body": { "state": "selected", "text": "合成测试请求" } },
+        { "type": "tool_call", "call": 1, "name": "fixture.echo", "input": { "state": "omitted" } },
+        { "type": "tool_approval", "call": 1, "decision": "rejected" },
+        { "type": "tool_result", "call": 1, "dispatch": "blocked", "outcome": "not_run", "output": { "state": "omitted" } },
+        { "type": "assistant", "body": { "state": "selected", "text": "测试调用未执行。" } }
+      ]
+    }
+  ]
+}
+```
+
 ## 添加新条目
 
 ### 添加 Docker 应用
@@ -438,7 +479,7 @@ Schema v4 同时保留 `catalog-metadata.v1.json` 统一目录 sidecar、strict 
 
 ## 本地验证
 
-本仓库的验证器只依赖 Node.js 22，不联网、不读取 Git 历史，也不会把当前时间伪造成目录事实：
+本仓库的验证器使用 Node.js 22，离线读取目录事实。对于 Git 工作树，实测记录校验还会用 Git 索引确认固定文件名的路径和文件类型，源文件导出可使用文件系统类型校验。
 
 ```bash
 # 逐条验证根 stats、目录 ID、legacy manifest 与全部 sidecar

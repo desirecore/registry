@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv from 'ajv'
 import { findStaticMetrics } from './catalog/static-metadata.mjs'
 import { validateApplicationContract } from './catalog/application-contract.mjs'
+import { validateEntryExecutionRecords, validateExecutionRecordLocations } from './catalog/execution-records.mjs'
 import { AUTHORED_ENTRY_SCHEMA_FILENAME, isAuthoredRegistryEntry, withMcpDataDirectory } from './catalog/entry-schema.mjs'
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
@@ -18,6 +19,14 @@ const entriesRoot = join(repositoryRoot, 'entries')
 const errors = []
 
 const addError = (message) => errors.push(message)
+
+const addExecutionRecordErrors = (diagnostics) => {
+  for (const { file, path, code, message } of diagnostics) {
+    addError(`${file} ${path} [${code}] ${message}`)
+  }
+}
+
+addExecutionRecordErrors(validateExecutionRecordLocations(repositoryRoot))
 
 const readText = async (path) => {
   try {
@@ -335,6 +344,7 @@ for (const directoryEntry of await readdir(entriesRoot, { withFileTypes: true })
   }
   const manifest = await readJson(manifestPath)
   if (!manifest) continue
+  addExecutionRecordErrors(validateEntryExecutionRecords(repositoryRoot, entryDirectory, manifest))
   for (const field of findStaticMetrics(manifest)) {
     addError(`entries/${directoryEntry.name}/manifest.json: dynamic field ${field} cannot be published as static data`)
   }
