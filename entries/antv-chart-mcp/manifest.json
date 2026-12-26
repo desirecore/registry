@@ -4,7 +4,7 @@
   "type": "mcp",
   "version": "0.9.10",
   "author": "AntV",
-  "description": "生成统计图、地图和流程图。默认把数据发送给 AntV 在线渲染服务，仅适用于公开数据。",
+  "description": "生成统计图、地图和流程图。默认将数据发往 AntV 在线渲染，仅提交获准公开的数据。GPT-Vis-SSR 私有部署不支持地图工具。",
   "tags": [
     "charts",
     "visualization",

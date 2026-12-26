@@ -10,12 +10,12 @@
     "i18n": {
       "zh-CN": {
         "name": "AntV Chart MCP",
-        "summary": "生成统计图、地图和流程图。默认把数据发送给 AntV 在线渲染服务，仅适用于公开数据。",
+        "summary": "生成统计图、地图和流程图。默认将数据发往 AntV 在线渲染，仅提交获准公开的数据。GPT-Vis-SSR 私有部署不支持地图工具。",
         "description": "需 Node.js 18 或更高版本及 npm。本地 stdio 进程默认会把图表数据、标题、标签或坐标发送到 antv-studio.alipay.com，结果可能是可分享的远程链接。使用前确认允许外发，不要提交内部数据、个人信息或密钥。托管服务另受上游条款和可用性限制。也可自行部署兼容渲染端点并另行配置。"
       },
       "en-US": {
         "name": "AntV Chart MCP",
-        "summary": "Create charts, maps and diagrams. Data goes to AntV’s hosted renderer by default. Use public inputs only.",
+        "summary": "Create charts, maps and diagrams. AntV hosts the default renderer. Submit only data approved for public release. Self-hosted GPT-Vis-SSR does not support the map tools.",
         "description": "Requires Node.js 18 or newer and npm. By default the local stdio process sends chart data, titles, labels or coordinates to antv-studio.alipay.com and may return a shareable remote URL. Confirm permission to send data and exclude internal data, personal information and secrets. Upstream terms and availability apply. A compatible self-hosted renderer can be configured separately."
       }
     },
