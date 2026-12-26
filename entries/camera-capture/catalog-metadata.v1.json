@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schemas/catalog-metadata.v1.schema.json",
+  "schemaVersion": 1,
+  "identity": {
+    "kind": "app",
+    "id": "camera-capture"
+  },
+  "presentation": {
+    "defaultLocale": "zh-CN",
+    "i18n": {
+      "zh-CN": {
+        "name": "摄像头采集",
+        "summary": "选择本机摄像头，预览和重拍，确认后保存一张 JPEG 照片。",
+        "description": "摄像头采集插件通过浏览器预览画面。允许摄像头权限后拍照，可在确认前重拍。只采集静态画面，不录音、不录像。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。"
+      }
+    },
+    "tags": [
+      "摄像头采集插件",
+      "摄像头",
+      "相机",
+      "拍照",
+      "照片",
+      "JPEG",
+      "camera capture",
+      "webcam"
+    ]
+  },
+  "release": {
+    "state": "known",
+    "version": "0.1.0",
+    "versionScheme": "semver"
+  },
+  "timestamps": {
+    "catalogUpdatedAt": {
+      "state": "unknown"
+    },
+    "releasePublishedAt": {
+      "state": "known",
+      "value": "2026-12-26T17:56:32Z",
+      "precision": "second"
+    },
+    "reviewedAt": {
+      "state": "known",
+      "value": "2026-12-26",
+      "precision": "day"
+    },
+    "upstreamObservedAt": {
+      "state": "unknown"
+    }
+  },
+  "provenance": {
+    "content": {
+      "kind": "release",
+      "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/camera-capture-0.1.0.zip",
+      "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+      "sha256": "ce87b4720f7be2634aaf220ef7f7097ad4b2ac31df2221f2a99a968e62ba2da8"
+    }
+  },
+  "governance": {
+    "stewardship": "community",
+    "availability": "installable",
+    "license": {
+      "state": "known",
+      "value": "MIT",
+      "evidencePath": "LICENSE"
+    },
+    "redistribution": "source-pointer-only",
+    "listingMaintainer": {
+      "name": "DesireCore Registry maintainers",
+      "url": "https://github.com/desirecore/registry"
+    },
+    "upstreamMaintainer": {
+      "name": "DesireCore",
+      "url": "https://github.com/desirecore/device-capture-plugins"
+    },
+    "branding": {
+      "relationship": "independent-listing",
+      "nameUsage": "nominative",
+      "logoStatus": "not-used"
+    },
+    "compliance": {
+      "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+      "licenseEvidencePath": "LICENSE",
+      "reviewedAt": "2026-12-26",
+      "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
+      "upstreamEndorsed": false
+    }
+  },
+  "compatibility": {
+    "platforms": {
+      "state": "known",
+      "values": [
+        "macos",
+        "windows",
+        "linux"
+      ]
+    },
+    "requiredClientVersion": "10.0.226"
+  },
+  "spec": {
+    "kind": "app",
+    "category": "tools",
+    "productKind": "plugin",
+    "entrypointKinds": [],
+    "placementPolicy": {
+      "showInMyApps": false,
+      "allowNavPin": false,
+      "allowAgentBinding": false
+    },
+    "extension": {
+      "apiVersion": "1.0.0",
+      "hosts": [
+        "agent-service"
+      ],
+      "runtime": {
+        "kind": "service",
+        "protocol": "mcp",
+        "descriptorRef": {
+          "path": "runtime.json",
+          "sha256": "3e85f845c11f76313ddc8b6418bf014c65dac5c70d11a41be3571551a74c5de3"
+        }
+      },
+      "contributes": [
+        {
+          "id": "camera",
+          "point": "tools",
+          "contractVersion": 1,
+          "definitionRef": {
+            "path": "tools.json",
+            "sha256": "9f8ab5d9144c58f00a766c829368e9b1e77b89ab47da53605895a3e6da9f5d11"
+          }
+        }
+      ]
+    }
+  }
+}

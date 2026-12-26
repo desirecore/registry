@@ -1,0 +1,108 @@
+{
+  "id": "handwritten-signature",
+  "name": "手写签章",
+  "type": "native-app",
+  "productKind": "plugin",
+  "extension": {
+    "apiVersion": "1.0.0",
+    "hosts": [
+      "agent-service"
+    ],
+    "runtime": {
+      "kind": "service",
+      "protocol": "mcp",
+      "descriptorRef": {
+        "path": "runtime.json",
+        "sha256": "cc29a3856693eca76173d455f741662827e1ec98af05c7d14390b68463d38411"
+      }
+    },
+    "contributes": [
+      {
+        "id": "signature",
+        "point": "tools",
+        "contractVersion": 1,
+        "definitionRef": {
+          "path": "tools.json",
+          "sha256": "cf9d605b7aedaaa93ca55655c301914064323f4bacc9b244958d4ed1c69600b3"
+        }
+      }
+    ]
+  },
+  "version": "0.1.0",
+  "author": "DesireCore",
+  "description": "用鼠标、触屏或手写笔签字，确认后保存透明背景的 PNG 签名图片。",
+  "tags": [
+    "手绘签章",
+    "手写签章插件",
+    "手写签名",
+    "手绘签名",
+    "签字板",
+    "签名板",
+    "透明 PNG",
+    "handwritten signature"
+  ],
+  "icon": "shapes",
+  "iconLetter": "签",
+  "platformSupport": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "category": "tools",
+  "shortDesc": "用鼠标、触屏或手写笔签字，确认后保存透明背景的 PNG 签名图片。",
+  "fullDesc": "手绘签章使用本机浏览器画板，支持撤销、清除和重新书写。只生成手写图像，不代签、不在文档中盖章，也不签发证书或验证身份。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。",
+  "install": {
+    "method": "release",
+    "requirements": {
+      "docker": false,
+      "ports": []
+    }
+  },
+  "appRelease": {
+    "schemaVersion": 1,
+    "releaseDigest": "929e22149d093c0a290f353c6d98e04da2651f8c5543c10742c6e97aa954916d",
+    "manifestPath": "app-release.json",
+    "definitionSource": "manifest",
+    "requiredCapabilities": [
+      "app-authoring-v1",
+      "release"
+    ]
+  },
+  "source": {
+    "kind": "release",
+    "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/handwritten-signature-0.1.0.zip",
+    "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+    "sha256": "6c7e46f26888811969297c680fb05810545c27715662266e77e8909e2088076d"
+  },
+  "requiredClientVersion": "10.0.226",
+  "entrypoints": [],
+  "placementPolicy": {
+    "showInMyApps": false,
+    "allowNavPin": false,
+    "allowAgentBinding": false
+  },
+  "stewardship": "community",
+  "availability": "installable",
+  "license": "MIT",
+  "redistribution": "source-pointer-only",
+  "listingMaintainer": {
+    "name": "DesireCore Registry maintainers",
+    "url": "https://github.com/desirecore/registry"
+  },
+  "upstreamMaintainer": {
+    "name": "DesireCore",
+    "url": "https://github.com/desirecore/device-capture-plugins"
+  },
+  "branding": {
+    "relationship": "independent-listing",
+    "nameUsage": "nominative",
+    "logoStatus": "not-used"
+  },
+  "compliance": {
+    "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+    "licenseEvidencePath": "LICENSE",
+    "reviewedAt": "2026-12-26",
+    "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
+    "upstreamEndorsed": false
+  }
+}

@@ -14,6 +14,42 @@ const temporary = []
 const entryFile = 'entries/desirecore-control/manifest.json'
 const sidecarFile = 'entries/desirecore-control/catalog-metadata.v1.json'
 
+test('三种采集插件各自可被旧名称检索，并指向独立、可安装的工具发布包', () => {
+  const archives = new Set()
+  const releases = new Set()
+  for (const [id, name, keyword] of [
+    ['camera-capture', '摄像头采集', '摄像头采集插件'],
+    ['handwritten-signature', '手写签章', '手绘签章'],
+    ['microphone-input', '麦克风输入', '麦克风接入'],
+  ]) {
+    const root = join(source, 'entries', id)
+    const entry = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'))
+    const metadata = JSON.parse(readFileSync(join(root, 'catalog-metadata.v1.json'), 'utf8'))
+    const zh = metadata.presentation.i18n['zh-CN']
+    assert.equal(zh.name, name)
+    assert.ok(metadata.presentation.tags.includes(keyword))
+    assert.ok(zh.description.includes(keyword))
+    assert.deepEqual(metadata.identity, { kind: 'app', id })
+    assert.equal(entry.productKind, 'plugin')
+    assert.equal(entry.type, 'native-app')
+    assert.equal(entry.availability, 'installable')
+    assert.equal(entry.install.method, 'release')
+    assert.deepEqual(entry.entrypoints, [])
+    assert.equal(entry.extension.runtime.protocol, 'mcp')
+    assert.deepEqual(entry.extension.contributes.map(item => item.point), ['tools'])
+    assert.deepEqual(metadata.spec.extension, entry.extension)
+    assert.deepEqual(metadata.provenance.content, entry.source)
+    assert.equal(entry.source.kind, 'release')
+    assert.equal(entry.source.ref, entry.compliance.reviewedRef)
+    assert.ok(entry.source.url.endsWith('/' + id + '-' + entry.version + '.zip'))
+    assert.notEqual(entry.source.sha256, entry.appRelease.releaseDigest)
+    archives.add(entry.source.sha256)
+    releases.add(entry.appRelease.releaseDigest)
+  }
+  assert.equal(archives.size, 3)
+  assert.equal(releases.size, 3)
+})
+
 test('official video apps use fixed manifest releases and real embedded workbench entrypoints', () => {
   for (const [id, entrypoint, serviceRef] of [
     ['video-creation', 'studio', 'video-creation:studio'],

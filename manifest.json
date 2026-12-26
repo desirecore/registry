@@ -6,11 +6,11 @@
   "description": "DesireCore 官方注册表 — 应用、插件、MCP 服务、HTTP API 和第三方外部集成的统一目录",
   "maintainer": "DesireCore Team",
   "repository": "https://github.com/desirecore/registry",
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-26",
   "stats": {
-    "totalEntries": 47,
+    "totalEntries": 50,
     "dockerApps": 9,
-    "nativeApps": 5,
+    "nativeApps": 8,
     "mcpServices": 27,
     "httpApis": 5,
     "externalIntegrations": 1
