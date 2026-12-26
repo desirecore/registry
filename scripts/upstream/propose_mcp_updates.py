@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from mcp_updates import discover, prepare_update, AuditBlocked
+from registry_attachments import RegistryAttachments
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -47,15 +48,17 @@ def publish(root, manifest, metadata, result, actor, repository):
         result.update(status='review-blocked',reason='恢复已有候选分支的草稿；未重新核验其内容，不覆盖维护者修改')
         return True
     proposal, receipt, reason, findings = None, None, None, {}
+    registry_attachments = RegistryAttachments.at_head(root)
     try:
-        updated, sidecar, receipt = prepare_update(manifest,metadata,result)
+        updated, sidecar, receipt = prepare_update(manifest,metadata,result,registry_attachments=registry_attachments)
         proposal = (updated,sidecar)
     except (AuditBlocked, OSError, ValueError, KeyError, RuntimeError) as error:
         reason=str(error)[:500]
         findings=getattr(error,'findings',{})
     with tempfile.TemporaryDirectory(prefix='mcp-update-') as temporary:
         checkout=Path(temporary)/'checkout'
-        run('git','worktree','add','--detach',str(checkout),'HEAD')
+        # An approved proposal must use the same base that established attachment absence.
+        run('git','worktree','add','--detach',str(checkout),registry_attachments.revision or 'HEAD',cwd=root)
         try:
             run('git','switch','-c',branch,cwd=checkout)
             folder=checkout/'entries'/manifest['id'];paths=[]

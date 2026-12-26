@@ -11,9 +11,11 @@ import tarfile
 import urllib.parse
 import urllib.request
 import zipfile
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
+from registry_attachments import safe_evidence_path
 
 REVIEW_SCHEMA = json.loads((Path(__file__).resolve().parents[2] / 'schemas/mcp-package-review.v1.schema.json').read_text())
 REVIEWER = REVIEW_SCHEMA['properties']['reviewer']['const']
@@ -24,6 +26,7 @@ MAX_FILES = 5000
 NPM_NAME = re.compile(r'(?:@[a-z0-9_.-]+/)?[a-z0-9][a-z0-9_.-]*')
 PYPI_NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')
 VERSION = re.compile(r'\d+(?:\.\d+){1,3}')
+MAX_REPORTED_EVIDENCE = 32
 
 
 
@@ -154,6 +157,99 @@ def evidence(files):
     return result
 
 
+def normalize_evidence_path(path):
+    return re.sub(r'[^/]+\.dist-info/', 'PACKAGE.dist-info/', path, count=1)
+
+
+@dataclass(frozen=True)
+class ArtifactEvidence:
+    version: str
+    sha256: str
+    files: dict[str, bytes]
+    recognized: dict[str, str]
+
+    def observe(self, declared_path):
+        normalized = normalize_evidence_path(declared_path)
+        paths = sorted(path for path in self.files if normalize_evidence_path(path) == normalized)
+        if not paths:
+            return {'status': 'absent', 'matches': []}
+        if len(paths) > 1:
+            status = 'ambiguous'
+        elif not safe_evidence_path(paths[0]):
+            status = 'unsafe-path'
+        else:
+            status = 'recognized' if paths[0] in self.recognized else 'present-not-recognized'
+        return {
+            'status': status,
+            'matchCount': len(paths),
+            'matches': [
+                {'path': path, 'sha256': hashlib.sha256(self.files[path]).hexdigest()}
+                for path in paths[:MAX_REPORTED_EVIDENCE] if safe_evidence_path(path)
+            ],
+        }
+
+    def findings(self, declared):
+        paths = sorted(path for path in self.recognized if safe_evidence_path(path))
+        return {
+            'version': self.version,
+            'sha256': self.sha256,
+            'declaredPaths': declared,
+            'recognizedEvidenceCount': len(self.recognized),
+            'recognizedEvidence': {path: self.recognized[path] for path in paths[:MAX_REPORTED_EVIDENCE]},
+        }
+
+
+def bind_license_evidence(entry_id, governance, previous, candidate, registry_attachments):
+    compliance = governance.get('compliance', {})
+    declarations = {
+        'compliance.licenseEvidencePath': compliance.get('licenseEvidencePath'),
+        'compliance.noticePath': compliance.get('noticePath'),
+        'license.evidencePath': governance.get('license', {}).get('evidencePath'),
+    }
+    invalid = [field for field, path in declarations.items() if path is not None and not safe_evidence_path(path)]
+    declared = sorted({path for path in declarations.values() if safe_evidence_path(path)})
+    registry, rewritten_paths, before, after, bindings = {}, {}, {}, {}, {}
+    for path in declared:
+        local = registry_attachments.observe(entry_id, path) if registry_attachments else {'status': 'unavailable'}
+        old = previous.observe(path)
+        new = candidate.observe(path)
+        registry[path], before[path], after[path] = local, old, new
+        if local['status'] == 'absent' and old['status'] == new['status'] == 'recognized' and old['matches'][0]['path'] == path:
+            new_path = new['matches'][0]['path']
+            if new_path != path:
+                # Rewriting a wheel path must not give an existing directory attachment a new meaning.
+                rewritten_paths[new_path] = registry_attachments.observe(entry_id, new_path)
+                if rewritten_paths[new_path]['status'] != 'absent':
+                    continue
+            bindings[path] = new_path
+
+    old_normalized = {normalize_evidence_path(path): value for path, value in previous.recognized.items()}
+    new_normalized = {normalize_evidence_path(path): value for path, value in candidate.recognized.items()}
+    changed = not previous.recognized or old_normalized != new_normalized
+    ambiguous = len(old_normalized) != len(previous.recognized) or len(new_normalized) != len(candidate.recognized)
+    if not changed and not ambiguous and not invalid and declared and len(bindings) == len(declared):
+        return bindings
+
+    findings = {
+        'registryAttachments': {'revision': registry_attachments.revision if registry_attachments else None, 'declaredPaths': registry},
+        'previousArtifact': previous.findings(before),
+        'candidateArtifact': candidate.findings(after),
+    }
+    if rewritten_paths:
+        findings['registryAttachments']['rewrittenPaths'] = rewritten_paths
+    if invalid:
+        findings['invalidEvidenceDeclarations'] = invalid
+    if changed:
+        findings['licenseOrNoticePaths'] = sorted(
+            path for path in old_normalized.keys() | new_normalized.keys()
+            if old_normalized.get(path) != new_normalized.get(path) and safe_evidence_path(path)
+        )[:MAX_REPORTED_EVIDENCE]
+        raise AuditBlocked('许可证或第三方 Notice 有变化，不能继承旧审核', findings)
+    if ambiguous:
+        raise AuditBlocked('包内归一化许可证据路径有歧义，需人工复核', findings)
+    raise AuditBlocked('声明的许可证据无法唯一绑定已核验制品，需分别核对 Registry 附件与旧包、新包证据', findings)
+
+
 def package_contract(files, ecosystem):
     if ecosystem == 'npm':
         value = json.loads(files['package.json'])
@@ -223,7 +319,8 @@ def advance_selector(config, package, old, new, ecosystem):
     config['args'] = [package + separator + new if arg in old_values else arg for arg in args]
 
 
-def prepare_update(manifest, sidecar, result, fetch=fetch_json, fetch_bytes=download, observed_at=None):
+def prepare_update(manifest, sidecar, result, fetch=fetch_json, fetch_bytes=download, observed_at=None, *,
+                   registry_attachments=None):
     if result.get('status') != 'outdated' or result['listedVersion'] != manifest['version']:
         raise AuditBlocked('新版检查快照已过期或不支持自动推进')
     old, new, ecosystem, package = manifest['version'], result['latestVersion'], result['ecosystem'], result['packageName']
@@ -248,26 +345,11 @@ def prepare_update(manifest, sidecar, result, fetch=fetch_json, fetch_bytes=down
         if not isinstance(details, dict): raise AuditBlocked('固定版本包身份必须是对象')
         if identity(details.get('name', ''), ecosystem) != identity(package, ecosystem) or details.get('version') != version:
             raise AuditBlocked('固定版本元数据身份不一致')
-    old_files, _, _ = verified_artifact(old_metadata, ecosystem, fetch_bytes, content['sha256'])
+    old_files, old_digest, _ = verified_artifact(old_metadata, ecosystem, fetch_bytes, content['sha256'])
     new_files, digest, artifact_url = verified_artifact(new_metadata, ecosystem, fetch_bytes)
-    old_evidence, new_evidence = evidence(old_files), evidence(new_files)
-    normalize_path = lambda path: re.sub(r'[^/]+\.dist-info/', 'PACKAGE.dist-info/', path, count=1)
-    old_normalized = {normalize_path(path):value for path,value in old_evidence.items()}
-    new_normalized = {normalize_path(path):value for path,value in new_evidence.items()}
-    if not old_evidence or old_normalized != new_normalized:
-        raise AuditBlocked('许可证或第三方 Notice 有变化，不能继承旧审核', {
-            'licenseOrNoticePaths': sorted(path for path in old_normalized.keys() | new_normalized.keys()
-                                          if old_normalized.get(path) != new_normalized.get(path))
-        })
-    for key in ('licenseEvidencePath', 'noticePath'):
-        if compliance.get(key) and compliance[key] not in old_files:
-            raise AuditBlocked('声明的许可证据文件不存在')
-    evidence_paths = {}
-    for path in {compliance.get('licenseEvidencePath'), compliance.get('noticePath'), governance.get('license', {}).get('evidencePath')} - {None}:
-        matches = [candidate for candidate in new_evidence if normalize_path(candidate) == normalize_path(path)]
-        if path not in old_evidence or len(matches) != 1:
-            raise AuditBlocked('声明的许可证据无法绑定新包文件')
-        evidence_paths[path] = matches[0]
+    previous = ArtifactEvidence(old, old_digest, old_files, evidence(old_files))
+    candidate = ArtifactEvidence(new, digest, new_files, evidence(new_files))
+    evidence_paths = bind_license_evidence(manifest['id'], governance, previous, candidate, registry_attachments)
     old_contract, old_version = package_contract(old_files, ecosystem)
     new_contract, new_version = package_contract(new_files, ecosystem)
     declared_name = new_contract.get('name') if ecosystem == 'npm' else (new_contract.get('Name') or [''])[0]
@@ -301,7 +383,7 @@ def prepare_update(manifest, sidecar, result, fetch=fetch_json, fetch_bytes=down
     report = {'schemaVersion':1,'reviewer':REVIEWER,'reviewedAt':now,'entryId':manifest['id'],
               'previousVersion':old,'version':new,'packageName':package,'ecosystem':ecosystem,
               'sourceUrl':content['url'],'artifactUrl':artifact_url,'contentSha256':digest,
-              'licenseEvidenceSha256':new_evidence,
+              'licenseEvidenceSha256':candidate.recognized,
               'checks':{'publishedIntegrity':True,'previousCatalogDigest':True,'boundedOrdinaryFiles':True,
                         'licenseAndNoticeUnchanged':True,'structuredPrerequisitesUnchanged':True,'pinnedLaunchSelectors':True},
               'limitations':['仅来源、制品、许可和结构化前置条件核验；未执行上游代码、MCP 握手、业务工具或跨平台验收。',
