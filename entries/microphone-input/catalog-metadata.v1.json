@@ -11,7 +11,7 @@
       "zh-CN": {
         "name": "麦克风输入",
         "summary": "选择本机麦克风，录制最长 60 秒的声音，试听并确认后保存 WAV 文件。",
-        "description": "麦克风接入使用本机浏览器录音。允许麦克风权限后手动开始，停止后可以试听或重录。输出 16 kHz 单声道 PCM WAV，不自动转写。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。"
+        "description": "麦克风接入使用本机浏览器录音。允许麦克风权限后手动开始，停止后可以试听或重录。输出 16 kHz 单声道 PCM WAV，不自动转写。需要本机图形桌面、Node.js 22.12 或更新版本和现代默认浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。"
       }
     },
     "tags": [
@@ -28,7 +28,7 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -37,7 +37,7 @@
     },
     "releasePublishedAt": {
       "state": "known",
-      "value": "2026-12-26T17:56:32Z",
+      "value": "2026-12-26T18:38:49Z",
       "precision": "second"
     },
     "reviewedAt": {
@@ -52,9 +52,9 @@
   "provenance": {
     "content": {
       "kind": "release",
-      "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/microphone-input-0.1.0.zip",
-      "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
-      "sha256": "295b0120b65a16c7df35e315c0b7ac6710ab1a64d1245a76bf0db4a26059ca4f"
+      "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.1/microphone-input-0.1.1.zip",
+      "ref": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
+      "sha256": "ebab7f7cf25ee93e8224df9e8b46c0e66eee9ed6ae6138c812325f3503f9875f"
     }
   },
   "governance": {
@@ -80,7 +80,7 @@
       "logoStatus": "not-used"
     },
     "compliance": {
-      "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+      "reviewedRef": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
       "licenseEvidencePath": "LICENSE",
       "reviewedAt": "2026-12-26",
       "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",

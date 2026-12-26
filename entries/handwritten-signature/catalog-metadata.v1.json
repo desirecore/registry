@@ -11,7 +11,7 @@
       "zh-CN": {
         "name": "手写签章",
         "summary": "用鼠标、触屏或手写笔签字，确认后保存透明背景的 PNG 签名图片。",
-        "description": "手绘签章使用本机浏览器画板，支持撤销、清除和重新书写。只生成手写图像，不代签、不在文档中盖章，也不签发证书或验证身份。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。"
+        "description": "手绘签章使用本机浏览器画板，支持撤销、清除和重新书写。只生成手写图像，不代签、不在文档中盖章，也不签发证书或验证身份。需要本机图形桌面、Node.js 22.12 或更新版本和现代默认浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。"
       }
     },
     "tags": [
@@ -27,7 +27,7 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -36,7 +36,7 @@
     },
     "releasePublishedAt": {
       "state": "known",
-      "value": "2026-12-26T17:56:32Z",
+      "value": "2026-12-26T18:38:49Z",
       "precision": "second"
     },
     "reviewedAt": {
@@ -51,9 +51,9 @@
   "provenance": {
     "content": {
       "kind": "release",
-      "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/handwritten-signature-0.1.0.zip",
-      "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
-      "sha256": "6c7e46f26888811969297c680fb05810545c27715662266e77e8909e2088076d"
+      "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.1/handwritten-signature-0.1.1.zip",
+      "ref": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
+      "sha256": "c37a10342267260a8e1ed21ddf45babed069d2e15ac2a57cbd32d9d014f571ff"
     }
   },
   "governance": {
@@ -79,7 +79,7 @@
       "logoStatus": "not-used"
     },
     "compliance": {
-      "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+      "reviewedRef": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
       "licenseEvidencePath": "LICENSE",
       "reviewedAt": "2026-12-26",
       "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
