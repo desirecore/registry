@@ -4,7 +4,7 @@
   "type": "mcp",
   "version": "2026.1.14",
   "author": "Anthropic",
-  "description": "本地文件系统操作，支持读写、搜索、监控文件变化",
+  "description": "本地文件系统操作，支持读写文件、列出目录和搜索文件",
   "tags": [
     "文件系统",
     "本地"
@@ -18,10 +18,9 @@
   "capabilities": [
     "file_read",
     "file_write",
-    "file_search",
-    "file_watch"
+    "file_search"
   ],
-  "toolCount": 13,
+  "toolCount": 14,
   "install": {
     "method": "npx",
     "packageName": "@modelcontextprotocol/server-filesystem",
