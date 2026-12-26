@@ -4,7 +4,7 @@
   "type": "mcp",
   "version": "1.13.0",
   "author": "Dify.AI",
-  "description": "Dify 平台 Agent 工具集桥接，支持调用 Dify 内置工具和自定义工具",
+  "description": "将一个已发布且启用 MCP 的 Dify 应用作为单个工具提供",
   "tags": [
     "Agent",
     "工具集",
@@ -22,8 +22,7 @@
     "knowledge_query"
   ],
   "connection": {
-    "transport": "streamable-http",
-    "url": "http://localhost/mcp"
+    "transport": "streamable-http"
   },
   "sourceAppId": "dify",
   "sourceAppName": "Dify"

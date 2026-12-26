@@ -10,11 +10,11 @@
     "i18n": {
       "zh-CN": {
         "name": "Dify MCP Bridge",
-        "summary": "Dify 平台 Agent 工具集桥接，支持调用 Dify 内置工具和自定义工具"
+        "summary": "将一个已发布且启用 MCP 的 Dify 应用作为单个工具提供"
       },
       "en-US": {
         "name": "Dify MCP Bridge",
-        "summary": "Bridge to the Dify platform's agent tools, including built-in and custom tools"
+        "summary": "Exposes a single published, MCP-enabled Dify app as one tool"
       }
     },
     "tags": [
