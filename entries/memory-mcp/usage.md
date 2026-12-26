@@ -24,4 +24,4 @@
 - `relation_store`
 - `graph_query`
 
-共提供 **7** 个工具。
+收录版本 `2026.1.26` 的 `tools/list` 返回 **9** 个工具名称。
