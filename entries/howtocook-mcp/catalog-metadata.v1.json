@@ -10,12 +10,12 @@
     "i18n": {
       "zh-CN": {
         "name": "HowToCook 中文菜谱 MCP",
-        "summary": "按中文菜名查食材和步骤，按人数推荐菜单。通过本地菜谱库查询，无需外部菜谱账号。",
+        "summary": "用本地菜谱查食材和做法、按人数荐餐，无需外部菜谱账号。荤素标签仅供参考，不能代替核对配料或过敏原。",
         "description": "支持中文菜名和分类查询，提供中文工具说明。Node.js 和 npm 获取依赖后，通过 stdio 在本地读取随包菜谱。结果会返回给调用方，建议只提供人数和必要偏好。固定发布包声明 ISC，上游 README 标注 MIT，差异见许可说明。"
       },
       "en-US": {
         "name": "HowToCook Recipe MCP",
-        "summary": "Look up ingredients and steps by Chinese dish name, or suggest a menu for a group using bundled recipes.",
+        "summary": "Look up ingredients and cooking steps in bundled Chinese recipes, or get menu suggestions by group size without a recipe account. Check ingredients and allergens independently of meat and vegetarian labels.",
         "description": "Supports Chinese recipe names, categories and tool descriptions. After npm setup, the Node.js stdio process reads packaged recipes locally. Results return to the caller. Supply only necessary preferences. The package declares ISC while the upstream README mentions MIT. See the licensing notes."
       }
     },
