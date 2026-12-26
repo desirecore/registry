@@ -29,7 +29,13 @@
 - `issue_manage`
 - `code_search`
 
-2.1.0 的 README 为本地服务列出 **93** 个工具，按工具集分组。未指定工具集时只启用默认的 `context`、`repos`、`issues`、`pull_requests`、`users`，共 45 个；其余工具集需要在容器环境变量里设置 `GITHUB_TOOLSETS`，例如 `-e GITHUB_TOOLSETS="default,actions"`，设为 `all` 时全部启用。
+固定 2.1.0 的工具数量有三种核对口径。
+
+- **全部工具组的静态清单**。默认功能开关下，上游生成的清单共有 **93 条分组记录、92 个唯一名称**。`get_label` 同时在 Issues 和 Labels 两组中列出。
+- **默认工具组的声明**。未指定工具组时，固定源码选中 `context`、`repos`、`issues`、`pull_requests`、`users`、`copilot` 六组。客户端能力过滤前，可核对 **47 个不同工具声明**。
+- **既有发现记录**。官方 2.1.0 Linux 发行二进制在无凭据、stdio、MCP 2025-11-25、`capabilities: {}` 的隔离条件下返回 **46 个唯一工具名**。缺少的 `delete_repository` 要求支持 MCP 2026-07-28 多轮交互及表单 elicitation。
+
+`GITHUB_TOOLSETS` 可以选择工具组，例如 `default,actions`。`all` 选择全部可用工具组，实验功能和互斥的工具变体仍受功能开关控制。实际发现受服务配置和客户端能力筛选，实际操作还取决于凭据权限。目录的 Docker 命令未固定镜像标签，请按运行中的版本核对实际清单。
 
 只需要读取时可加 `-e GITHUB_READ_ONLY=1`，服务只提供只读工具，即使显式指定了写入工具也会跳过。
 
