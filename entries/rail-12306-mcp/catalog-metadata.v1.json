@@ -10,12 +10,12 @@
     "i18n": {
       "zh-CN": {
         "name": "12306 火车票查询 MCP",
-        "summary": "用中文站名查火车票、余票、中转和经停站。启动与查询会访问 12306，仅供查询，不提供购票。经停结果须核对完整车次号。",
+        "summary": "用中文站名查火车票、余票和中转，按车次查经停站。启动与查询会访问 12306，仅供查询，不提供购票。经停结果须核对完整车次号。",
         "description": "社区项目，支持中文城市名、车站名和中文工具说明。启动时从 12306 加载站点及查询信息，查票会发送日期、区间等条件。无需登录，请勿提供身份证号、账号或验证码。上游注明仅用于学习，结果以铁路官方渠道为准。使用本地 stdio，需要 Node.js 和 npm。"
       },
       "en-US": {
         "name": "12306 Train Search MCP",
-        "summary": "Find stations, tickets, transfers and stops by Chinese station name. Startup and queries contact 12306. Booking is unavailable. Verify the full train number in stop results.",
+        "summary": "Find tickets and transfers using Chinese station names, and check stops by train number. Startup and queries contact 12306. No booking. Verify the full train number in stop results.",
         "description": "Community project with Chinese station names and tool descriptions. Loads station data from 12306 on startup and sends travel dates and routes for ticket searches. No login is needed. Never enter ID numbers or account credentials. The author describes this as a learning project. Verify schedules and availability with the railway. Requires Node.js and npm over stdio."
       }
     },
