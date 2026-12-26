@@ -36,8 +36,7 @@
 }
 ```
 
-该密钥在 `~/.desirecore/config/secrets.json` 中配置；缺失或不足 32 字符时截图工具直接报错，
-详见 `install.md`。
+按[安装说明](install.md)配置强随机密钥。DesireCore 宿主在启动前解析 `{{secrets.SCREENSHOT_ENCRYPTION_KEY}}`，引用无法解析时拒绝启动。上游 1.5.1 截图代码实际收到缺失、默认或不足 32 字符的密钥时，会告警并生成临时密钥。
 
 ## 可用能力
 
@@ -47,8 +46,12 @@
 |------|------|
 | `get_electron_window_info` | 扫描本机调试端口，列出 Electron 应用的窗口标题、URL、尺寸 |
 | `send_command_to_electron` | 在渲染进程执行命令（含 `eval` 与一组封装好的 UI 交互命令） |
-| `take_screenshot` | 截取窗口图像，返回 base64；给 `outputPath` 才落盘 |
+| `take_screenshot` | 截取窗口图像，支持指定 `outputPath` 保存 |
 | `read_electron_logs` | 读取 console / main / renderer 日志 |
+
+### 截图回执与文件
+
+通过安全检查且截图请求成功时，工具回执包含普通 `image/png` 图像数据。指定 `outputPath` 时，会在该路径写入明文 PNG，并写入 `<outputPath>.encrypted` 伴随文件。未指定时，图像通过回执返回，截图文件不落盘。请将回执和两个文件都按敏感内容保护。
 
 ### send_command_to_electron 的参数形状
 
