@@ -10,12 +10,12 @@
     "i18n": {
       "zh-CN": {
         "name": "中国节假日与调休 MCP",
-        "summary": "查询中国节假日和补班，支持公农历换算及节气。",
+        "summary": "查询中国节假日和补班，支持公农历换算及节气。排班须对照正式公布的年度安排。",
         "description": "使用本地 stdio 和 uvx，中文工具说明无需 API Key。节假日查询会从 holiday-cn 获取年度数据，缺少年度数据时无法核实调休。涉及排班时，以正式通知为准。上游同时提供八字工具。Windows 实测使用 Python 3.14。"
       },
       "en-US": {
         "name": "China Holidays and Workdays MCP",
-        "summary": "Look up public holidays and adjusted workdays in China, convert lunar dates, and check solar terms.",
+        "summary": "Look up Chinese holidays, adjusted workdays, lunar dates and solar terms. Verify official notices before scheduling.",
         "description": "Uses local stdio and uvx with Chinese tool descriptions and no API key. Public holiday queries fetch yearly data from holiday-cn. Use official notices for scheduling. The upstream package also exposes a traditional astrology tool. Tested on Windows with Python 3.14."
       }
     },
