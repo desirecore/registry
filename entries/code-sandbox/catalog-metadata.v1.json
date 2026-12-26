@@ -23,7 +23,7 @@
   },
   "release": {
     "state": "known",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "versionScheme": "semver"
   },
   "timestamps": {
@@ -31,11 +31,13 @@
       "state": "unknown"
     },
     "releasePublishedAt": {
-      "state": "unknown"
+      "state": "known",
+      "value": "2026-12-26T13:32:39Z",
+      "precision": "second"
     },
     "reviewedAt": {
       "state": "known",
-      "value": "2026-12-23",
+      "value": "2026-12-26",
       "precision": "day"
     },
     "upstreamObservedAt": {
@@ -45,9 +47,9 @@
   "provenance": {
     "content": {
       "kind": "release",
-      "url": "https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.0/code-sandbox-0.1.0.zip",
-      "ref": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
-      "sha256": "448db292559b3b9de5ef69c14b1f44aa2dcb0c81a21072fe713e40eab3b5b7b5"
+      "url": "https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.1/code-sandbox-0.1.1.zip",
+      "ref": "1a7b083fcd12ac0a2c5ba919154b4749583ca751",
+      "sha256": "26e690b75c11fac5135f771ad2326afebf19250df21dac90bca74231a6080028"
     }
   },
   "governance": {
@@ -74,8 +76,8 @@
     },
     "compliance": {
       "licenseEvidencePath": "LICENSE",
-      "reviewedRef": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
-      "reviewedAt": "2026-12-23",
+      "reviewedRef": "1a7b083fcd12ac0a2c5ba919154b4749583ca751",
+      "reviewedAt": "2026-12-26",
       "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
       "upstreamEndorsed": false
     }

@@ -1,11 +1,11 @@
-# 代码沙箱 0.1.0
+# 代码沙箱 0.1.1
 
 目录材料对应固定应用release，上传、目录审阅和实例安装分别核验。
 
-- 来源：https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.0/code-sandbox-0.1.0.zip
-- 固定来源ref：f0638e4aef11fa43cbbd2bbedb8355d1561c079f
-- 归档响应体SHA-256：448db292559b3b9de5ef69c14b1f44aa2dcb0c81a21072fe713e40eab3b5b7b5
-- releaseDigest：3e3e4f3d80b2452d29385af801632875d896d6f00fd63c52f0985ed92b7c4818
+- 来源：https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.1/code-sandbox-0.1.1.zip
+- 固定来源ref：1a7b083fcd12ac0a2c5ba919154b4749583ca751
+- 归档响应体SHA-256：26e690b75c11fac5135f771ad2326afebf19250df21dac90bca74231a6080028
+- releaseDigest：5fcc54e6737f8379dd309cb4a2a886e1283b44a7694eed10d7755b4ce53b641e
 - 作者定义：app-release.json#/definition（内联）
 - 所需能力：app-authoring-v1, release
 

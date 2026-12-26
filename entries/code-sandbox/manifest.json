@@ -28,7 +28,7 @@
       }
     ]
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "DesireCore",
   "description": "让智能体在独立环境里运行 Python 和 Node.js 代码。",
   "tags": [
@@ -56,7 +56,7 @@
   },
   "appRelease": {
     "schemaVersion": 1,
-    "releaseDigest": "3e3e4f3d80b2452d29385af801632875d896d6f00fd63c52f0985ed92b7c4818",
+    "releaseDigest": "5fcc54e6737f8379dd309cb4a2a886e1283b44a7694eed10d7755b4ce53b641e",
     "manifestPath": "app-release.json",
     "definitionSource": "manifest",
     "requiredCapabilities": [
@@ -66,9 +66,9 @@
   },
   "source": {
     "kind": "release",
-    "url": "https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.0/code-sandbox-0.1.0.zip",
-    "ref": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
-    "sha256": "448db292559b3b9de5ef69c14b1f44aa2dcb0c81a21072fe713e40eab3b5b7b5"
+    "url": "https://github.com/desirecore/code-sandbox-plugin/releases/download/v0.1.1/code-sandbox-0.1.1.zip",
+    "ref": "1a7b083fcd12ac0a2c5ba919154b4749583ca751",
+    "sha256": "26e690b75c11fac5135f771ad2326afebf19250df21dac90bca74231a6080028"
   },
   "requiredClientVersion": "10.0.226",
   "entrypoints": [],
@@ -96,8 +96,8 @@
   },
   "compliance": {
     "licenseEvidencePath": "LICENSE",
-    "reviewedRef": "f0638e4aef11fa43cbbd2bbedb8355d1561c079f",
-    "reviewedAt": "2026-12-23",
+    "reviewedRef": "1a7b083fcd12ac0a2c5ba919154b4749583ca751",
+    "reviewedAt": "2026-12-26",
     "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
     "upstreamEndorsed": false
   }
