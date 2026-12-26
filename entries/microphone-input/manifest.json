@@ -1,0 +1,109 @@
+{
+  "id": "microphone-input",
+  "name": "麦克风输入",
+  "type": "native-app",
+  "productKind": "plugin",
+  "extension": {
+    "apiVersion": "1.0.0",
+    "hosts": [
+      "agent-service"
+    ],
+    "runtime": {
+      "kind": "service",
+      "protocol": "mcp",
+      "descriptorRef": {
+        "path": "runtime.json",
+        "sha256": "92f4f050bc17c8601d2115bf570baa1f3fd89d897207588e98bd3b9dbb3c25f8"
+      }
+    },
+    "contributes": [
+      {
+        "id": "microphone",
+        "point": "tools",
+        "contractVersion": 1,
+        "definitionRef": {
+          "path": "tools.json",
+          "sha256": "a935d523cee3177512fa6b77f2ece4171d479078a80ea3624afa97e9bb75f2a6"
+        }
+      }
+    ]
+  },
+  "version": "0.1.0",
+  "author": "DesireCore",
+  "description": "选择本机麦克风，录制最长 60 秒的声音，试听并确认后保存 WAV 文件。",
+  "tags": [
+    "麦克风接入",
+    "麦克风输入插件",
+    "麦克风",
+    "录音",
+    "音频采集",
+    "话筒",
+    "WAV",
+    "microphone input",
+    "audio"
+  ],
+  "icon": "audio-lines",
+  "iconLetter": "录",
+  "platformSupport": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "category": "tools",
+  "shortDesc": "选择本机麦克风，录制最长 60 秒的声音，试听并确认后保存 WAV 文件。",
+  "fullDesc": "麦克风接入使用本机浏览器录音。允许麦克风权限后手动开始，停止后可以试听或重录。输出 16 kHz 单声道 PCM WAV，不自动转写。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。",
+  "install": {
+    "method": "release",
+    "requirements": {
+      "docker": false,
+      "ports": []
+    }
+  },
+  "appRelease": {
+    "schemaVersion": 1,
+    "releaseDigest": "6078368a87c8f3dfd7cbf2cbaa25966b2050bf39c5774e7d762850184ffe3281",
+    "manifestPath": "app-release.json",
+    "definitionSource": "manifest",
+    "requiredCapabilities": [
+      "app-authoring-v1",
+      "release"
+    ]
+  },
+  "source": {
+    "kind": "release",
+    "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/microphone-input-0.1.0.zip",
+    "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+    "sha256": "295b0120b65a16c7df35e315c0b7ac6710ab1a64d1245a76bf0db4a26059ca4f"
+  },
+  "requiredClientVersion": "10.0.226",
+  "entrypoints": [],
+  "placementPolicy": {
+    "showInMyApps": false,
+    "allowNavPin": false,
+    "allowAgentBinding": false
+  },
+  "stewardship": "community",
+  "availability": "installable",
+  "license": "MIT",
+  "redistribution": "source-pointer-only",
+  "listingMaintainer": {
+    "name": "DesireCore Registry maintainers",
+    "url": "https://github.com/desirecore/registry"
+  },
+  "upstreamMaintainer": {
+    "name": "DesireCore",
+    "url": "https://github.com/desirecore/device-capture-plugins"
+  },
+  "branding": {
+    "relationship": "independent-listing",
+    "nameUsage": "nominative",
+    "logoStatus": "not-used"
+  },
+  "compliance": {
+    "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+    "licenseEvidencePath": "LICENSE",
+    "reviewedAt": "2026-12-26",
+    "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
+    "upstreamEndorsed": false
+  }
+}
