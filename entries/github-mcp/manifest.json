@@ -22,7 +22,6 @@
     "issue_manage",
     "code_search"
   ],
-  "toolCount": 93,
   "install": {
     "method": "docker",
     "packageName": "ghcr.io/github/github-mcp-server",
