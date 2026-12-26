@@ -10,11 +10,11 @@
     "i18n": {
       "zh-CN": {
         "name": "Filesystem MCP",
-        "summary": "本地文件系统操作，支持读写、搜索、监控文件变化"
+        "summary": "本地文件系统操作，支持读写文件、列出目录和搜索文件"
       },
       "en-US": {
         "name": "Filesystem MCP",
-        "summary": "Local filesystem operations with file reading, writing, search, and change monitoring"
+        "summary": "Local filesystem operations for reading and writing files, listing directories, and searching for files"
       }
     },
     "tags": [
@@ -77,9 +77,8 @@
     "capabilities": [
       "file_read",
       "file_write",
-      "file_search",
-      "file_watch"
+      "file_search"
     ],
-    "toolCount": 13
+    "toolCount": 14
   }
 }
