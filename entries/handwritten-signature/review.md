@@ -1,18 +1,20 @@
-# 手写签章 0.1.0 发布审阅
+# 手写签章 0.1.1 发布审阅
 
 ## 来源与许可
 
-DesireCore 于 2026-12-26T17:56:32Z 发布 [版本 v0.1.0](https://github.com/desirecore/device-capture-plugins/releases/tag/v0.1.0)。标签指向 [源码提交 2a3763dc1476316dae62f94982fad87a3b7a7ed4](https://github.com/desirecore/device-capture-plugins/commit/2a3763dc1476316dae62f94982fad87a3b7a7ed4)。包内 [MIT 许可证](https://github.com/desirecore/device-capture-plugins/blob/2a3763dc1476316dae62f94982fad87a3b7a7ed4/LICENSE) 与该提交中的许可证逐字节一致，SHA-256 为 `9f57ed98d558804a4c2b08280bff66f2f8ddbc527c1b3f595b8634e6d0cf232d`。
+DesireCore 于 2026-12-26T18:38:49Z 发布 [版本 v0.1.1](https://github.com/desirecore/device-capture-plugins/releases/tag/v0.1.1)。标签指向 [源码提交 60e8a2b21149e8243d6756f1b7e44e42a4699187](https://github.com/desirecore/device-capture-plugins/commit/60e8a2b21149e8243d6756f1b7e44e42a4699187)。包内 [MIT 许可证](https://github.com/desirecore/device-capture-plugins/blob/60e8a2b21149e8243d6756f1b7e44e42a4699187/LICENSE) 与该提交中的许可证逐字节一致，SHA-256 为 `9f57ed98d558804a4c2b08280bff66f2f8ddbc527c1b3f595b8634e6d0cf232d`。
 
 ## 材料核对
 
-从已发布的 GitHub Release 下载[归档](https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/handwritten-signature-0.1.0.zip)，与本地构建候选逐字节一致。已验证 ZIP 路径、CRC、全部 7 个载荷文件的大小与摘要，以及内联产品定义、工具名和运行描述。
+与 0.1.0 相比，插件 ID、服务启动声明和工具权限保持不变。新版本重新核验了归档和应用清单，已分别比对发布的校验文件和未登录访问的下载内容。
+
+从已发布的 GitHub Release 下载[归档](https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.1/handwritten-signature-0.1.1.zip)，与本地构建候选逐字节一致。已验证 ZIP 路径、CRC、全部 7 个载荷文件的大小与摘要，以及内联产品定义、工具名和运行描述。
 
 | 核验项 | 结果 |
 | --- | --- |
-| 归档长度 | 18104 字节 |
-| 归档 SHA-256 | `6c7e46f26888811969297c680fb05810545c27715662266e77e8909e2088076d` |
-| app-release-c14n-v1 发布摘要 | `929e22149d093c0a290f353c6d98e04da2651f8c5543c10742c6e97aa954916d` |
+| 归档长度 | 19961 字节 |
+| 归档 SHA-256 | `c37a10342267260a8e1ed21ddf45babed069d2e15ac2a57cbd32d9d014f571ff` |
+| app-release-c14n-v1 发布摘要 | `b5d7ed9eca743ff61f6bd8c02883a725217cd3229377d7a2eb25f7d5b2b7d711` |
 | runtime.json SHA-256 | `cc29a3856693eca76173d455f741662827e1ec98af05c7d14390b68463d38411` |
 | tools.json SHA-256 | `cf9d605b7aedaaa93ca55655c301914064323f4bacc9b244958d4ed1c69600b3` |
 

@@ -28,7 +28,7 @@
       }
     ]
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "DesireCore",
   "description": "选择本机摄像头，预览和重拍，确认后保存一张 JPEG 照片。",
   "tags": [
@@ -50,7 +50,7 @@
   ],
   "category": "tools",
   "shortDesc": "选择本机摄像头，预览和重拍，确认后保存一张 JPEG 照片。",
-  "fullDesc": "摄像头采集插件通过浏览器预览画面。允许摄像头权限后拍照，可在确认前重拍。只采集静态画面，不录音、不录像。需安装 Node.js 22.12 或更新版本，并在运行插件的桌面设备上使用现代浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。",
+  "fullDesc": "摄像头采集插件通过浏览器预览画面。允许摄像头权限后拍照，可在确认前重拍。只采集静态画面，不录音、不录像。需要本机图形桌面、Node.js 22.12 或更新版本和现代默认浏览器。Linux 还需 `xdg-open`。工具打开本机临时页面。本人确认后，文件写入当前会话的工作目录。请先核实目录是否共享或同步。",
   "install": {
     "method": "release",
     "requirements": {
@@ -60,7 +60,7 @@
   },
   "appRelease": {
     "schemaVersion": 1,
-    "releaseDigest": "ec547e1163c503b15e634cef6d6ff288951d322b31d86c64fd13c756f87198d6",
+    "releaseDigest": "029b46523e125e4c5da9bf6ed64333f8fb9ec9d699319fefc6b447fdb6b53da0",
     "manifestPath": "app-release.json",
     "definitionSource": "manifest",
     "requiredCapabilities": [
@@ -70,9 +70,9 @@
   },
   "source": {
     "kind": "release",
-    "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.0/camera-capture-0.1.0.zip",
-    "ref": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
-    "sha256": "ce87b4720f7be2634aaf220ef7f7097ad4b2ac31df2221f2a99a968e62ba2da8"
+    "url": "https://github.com/desirecore/device-capture-plugins/releases/download/v0.1.1/camera-capture-0.1.1.zip",
+    "ref": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
+    "sha256": "ebc4a88156eb6a4a925448b3c665fb75b9db3fe492dcec66979afc1d0477fe38"
   },
   "requiredClientVersion": "10.0.226",
   "entrypoints": [],
@@ -99,7 +99,7 @@
     "logoStatus": "not-used"
   },
   "compliance": {
-    "reviewedRef": "2a3763dc1476316dae62f94982fad87a3b7a7ed4",
+    "reviewedRef": "60e8a2b21149e8243d6756f1b7e44e42a4699187",
     "licenseEvidencePath": "LICENSE",
     "reviewedAt": "2026-12-26",
     "reviewedBy": "DesireCore 固定发布材料审阅（见 review.md）",
