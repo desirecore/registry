@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "entryId": "time-mcp",
+  "listedVersion": "2026.12.18",
+  "observedVersion": "2026.12.25",
+  "metadataUrl": "https://pypi.org/pypi/mcp-server-time/json",
+  "reason": "许可证或第三方 Notice 有变化，不能继承旧审核",
+  "reviewPassed": false,
+  "findings": {
+    "registryAttachments": {
+      "revision": "8d2a38fc3071111105a3ef3bc5d6d2a2b326e261",
+      "declaredPaths": {
+        "LICENSE": {
+          "path": "entries/time-mcp/LICENSE",
+          "status": "present",
+          "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "path": "entries/time-mcp/THIRD_PARTY_NOTICES.md",
+          "status": "present",
+          "sha256": "a54ae75ac5eca66420e55941161c2adfa7894d0de0ac00a5c432f6d6fcba14a6"
+        }
+      }
+    },
+    "previousArtifact": {
+      "version": "2026.12.18",
+      "sha256": "d640d8985bcc3611d0e56e68adc066739254316e20b5976e2463c43f9e96d547",
+      "declaredPaths": {
+        "LICENSE": {
+          "status": "absent",
+          "matches": []
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "status": "absent",
+          "matches": []
+        }
+      },
+      "recognizedEvidenceCount": 0,
+      "recognizedEvidence": {}
+    },
+    "candidateArtifact": {
+      "version": "2026.12.25",
+      "sha256": "b9b6450e3624f35adce15aaa5adb88cf0e4d3ff028f88529474928e22b0eac1c",
+      "declaredPaths": {
+        "LICENSE": {
+          "status": "absent",
+          "matches": []
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "status": "absent",
+          "matches": []
+        }
+      },
+      "recognizedEvidenceCount": 0,
+      "recognizedEvidence": {}
+    },
+    "licenseOrNoticePaths": []
+  },
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
