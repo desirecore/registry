@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "entryId": "excel-mcp",
+  "listedVersion": "2.3.7",
+  "observedVersion": "2.3.8",
+  "metadataUrl": "https://pypi.org/pypi/excel-mcp-server/json",
+  "reason": "声明的许可证据文件不存在",
+  "reviewPassed": false,
+  "findings": {},
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
