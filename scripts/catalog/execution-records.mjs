@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, readSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, join, relative, sep } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
 import { hasFixedExecutionRecordArtifact } from './execution-record-artifact.mjs'
 import { validateJsonSchema } from './json-schema.mjs'
 
@@ -9,6 +10,7 @@ export const EXECUTION_RECORDS_FILENAME = 'execution-records.v1.json'
 const CATALOG_SIDECAR_FILENAME = 'catalog-metadata.v1.json'
 const MAX_RECORD_BYTES = 64 * 1024
 const MAX_SIDECAR_BYTES = 256 * 1024
+const MAX_MANIFEST_BYTES = 512 * 1024
 const ENTRY_ID = /^[a-z0-9][a-z0-9-]{0,159}$/u
 const JSON_TOKENS = /("(?:[^"\\]|\\[\s\S])*")([\t\r\n ]*:)?|[{}\[\]]/gu
 const require = createRequire(import.meta.url)
@@ -104,13 +106,13 @@ function readBoundedEntryFile(file, entriesDir, entryDir, maxBytes) {
 
 // JSON.parse has already checked the grammar. Tokenize only strings and scopes
 // to compare decoded property names without implementing another JSON parser.
-function jsonStringIssue(text) {
+function jsonStringIssue(text, manifest) {
   const containers = []
   for (const [token, quoted, member] of text.matchAll(JSON_TOKENS)) {
     if (quoted !== undefined) {
       const value = JSON.parse(quoted)
-      if (/[\uD800-\uDFFF]/u.test(value)) return '记录不能包含未配对的 UTF-16 代理项'
-      if (/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/u.test(value)) return '记录不能包含禁用的控制字符'
+      if (!manifest && /[\uD800-\uDFFF]/u.test(value)) return '记录不能包含未配对的 UTF-16 代理项'
+      if (!manifest && /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/u.test(value)) return '记录不能包含禁用的控制字符'
       if (member) {
         const members = containers.at(-1)
         if (members.has(value)) return 'JSON 对象不能包含重复成员（含转义后同名的成员）'
@@ -125,7 +127,7 @@ function jsonStringIssue(text) {
   return null
 }
 
-function parseStrictJson(bytes) {
+function parseStrictJson(bytes, { manifest = false } = {}) {
   let text
   try {
     text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
@@ -138,7 +140,7 @@ function parseStrictJson(bytes) {
   }
   try {
     const value = JSON.parse(text)
-    const issue = jsonStringIssue(text)
+    const issue = jsonStringIssue(text, manifest)
     return issue ? { issue: ['json', issue] } : { value }
   } catch {
     return { issue: ['json', '必须是合法 JSON'] }
@@ -220,6 +222,17 @@ export function validateEntryExecutionRecords(root, entryDir, manifest) {
   if (recordIssue) return reject(recordIssue[0], '$', recordIssue[1])
   const check = validators()
   if (!check.record(value)) return reject('schema', check.record.errors[0].instancePath || '$', '实测记录不符合 V1 Schema')
+
+  // 与客户端对同一提交的读取一致。普通安装清单仍沿用原字符串规则。
+  try {
+    const parent = readBoundedEntryFile(join(entryDir, 'manifest.json'), entriesDir, entryDir, MAX_MANIFEST_BYTES)
+    if (!parent.bytes) return reject('subject', '$.subject', '与实测记录绑定的 manifest.json 必须是最多 512 KiB 的普通文件')
+    const parsed = parseStrictJson(parent.bytes, { manifest: true })
+    if (parsed.issue) return reject('subject', '$.subject', 'manifest.json ' + parsed.issue[1])
+    if (!isDeepStrictEqual(parsed.value, manifest)) return reject('subject', '$.subject', '校验过程中 manifest.json 已变化')
+  } catch {
+    return reject('subject', '$.subject', '无法核验该条目的 manifest.json')
+  }
 
   let sidecar
   try {
