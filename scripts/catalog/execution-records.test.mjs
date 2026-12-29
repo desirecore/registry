@@ -122,6 +122,20 @@ test('both CLIs accept a synthetic record without changing root bytes or entry s
   assert.deepEqual(readFileSync(join(f.root, 'manifest.json')), rootBytes)
 })
 
+test('only a recorded entry requires an unambiguous parent manifest within 512 KiB', (t) => {
+  const f = fixture(t)
+  const json = JSON.stringify(f.manifest)
+  const duplicate = '{"vers\\u0069on":"0.0.0",' + json.slice(1)
+  writeFileSync(f.manifestPath, duplicate)
+  validateWithBoth(f.root)
+  writeJson(f.recordPath, fixtureRecord())
+  validateWithBoth(f.root, 'execution-records-subject')
+  writeFileSync(f.manifestPath, json.padEnd(512 * 1024))
+  validateWithBoth(f.root)
+  writeFileSync(f.manifestPath, json.padEnd(512 * 1024 + 1))
+  validateWithBoth(f.root, 'execution-records-subject')
+})
+
 test('an upgrade requires a new record and updated selectors on both launch configurations', (t) => {
   const f = fixture(t)
   const stale = fixtureRecord()
@@ -141,6 +155,7 @@ test('an upgrade requires a new record and updated selectors on both launch conf
   writeJson(f.recordPath, stale)
   validateWithBoth(f.root, 'execution-records-subject')
   f.manifest.install.args[1] = entryId + '@1.2.4'
+  writeJson(f.manifestPath, f.manifest)
   assertRecord(f, 'subject')
   f.manifest.connection.args[1] = entryId + '@1.2.4'
   writeJson(f.manifestPath, f.manifest)
@@ -348,6 +363,7 @@ test('binds the entry, MCP type, known release, fixed ref and canonical digest',
     const c = fixtureSidecar()
     Object.assign(f.manifest, fixtureManifest())
     change(r, c, f.manifest)
+    writeJson(f.manifestPath, f.manifest)
     writeJson(f.recordPath, r)
     writeJson(f.sidecarPath, c)
     assertRecord(f, code)
@@ -412,6 +428,7 @@ function writePackageFixture(f, method, name, release, installArgs, connectionAr
   f.manifest.version = release
   f.manifest.install = { method, command: method, packageName: name, args: installArgs }
   f.manifest.connection = { transport: 'stdio', command: method, args: connectionArgs }
+  writeJson(f.manifestPath, f.manifest)
   const sidecar = fixtureSidecar()
   sidecar.release = { state: 'known', version: release, versionScheme: 'opaque' }
   sidecar.provenance.content.ref = ref
@@ -454,6 +471,7 @@ test('npm publication requires the real npx selector to match both canonical pac
   assertRecord(f, 'subject')
   writePackageFixture(f, 'npx', name, '1.2.3', ['-y', pin])
   f.manifest.connection.command = 'fixture-wrapper'
+  writeJson(f.manifestPath, f.manifest)
   assertRecord(f, 'subject')
   writePackageFixture(f, 'npx', name, '1.2.3', ['-y', pin])
   const sidecar = readJson(f.sidecarPath)

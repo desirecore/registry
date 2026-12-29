@@ -273,6 +273,8 @@ validator 拒绝；受信 Provider 身份只能由客户端同步器注入。
 
 开发者可选择在 MCP 条目旁提交脱敏的对话片段，固定路径为 `entries/<id>/execution-records.v1.json`。文件最多 64 KiB，以无 BOM 的严格 UTF-8 保存为普通 JSON，按 [V1 Schema](schemas/execution-records.v1.schema.json) 校验。条目目录、`manifest.json` 和 canonical sidecar `catalog-metadata.v1.json` 必须共同指向同一 MCP；与实测记录绑定的 sidecar 以同样的编码保存为普通 JSON，最多 256 KiB。记录的 `subject` 绑定该条目、已知发布版本和 `provenance.content` 的固定 ref 与摘要，记录的 SHA-256 使用小写。每份文件保存 1–3 个具有独立 ID 的样本，各有真实记录日期、环境和按时间排列的 3–24 条事件。
 
+附带记录的条目还须将 `manifest.json` 保存为最多 512 KiB、无 BOM 的 UTF-8 普通文件。三份文件都不能包含解码后重名的 JSON 字段。
+
 V1 实测记录只接收可核对启动选择器的包类型 MCP。内容 ref 须等于发行版本，且安装和 stdio 连接的启动参数须选择同一个包和精确版本。支持的形式包括 `npx <包>@<精确版本>` 和 `uvx` 的固定 PyPI 依赖。使用 wheel 时，主 wheel 的官方制品 URL、同包同版本文件名和 SHA-256 须与声明一致。
 
 Git、容器、release、web 和 zip 条目继续沿用原有目录规则。未来为这些来源开放实测记录时，需要将实际启动选择器绑定到相应的不可变制品。
