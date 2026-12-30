@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "entryId": "context7-mcp",
+  "listedVersion": "4.9.1",
+  "observedVersion": "4.9.2",
+  "metadataUrl": "https://registry.npmjs.org/@upstash/context7-mcp/latest",
+  "reason": "声明的许可证据文件不存在",
+  "reviewPassed": false,
+  "findings": {},
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
