@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "entryId": "rail-12306-mcp",
+  "listedVersion": "0.3.10",
+  "observedVersion": "0.3.11",
+  "metadataUrl": "https://registry.npmjs.org/12306-mcp/latest",
+  "reason": "声明的许可证据文件不存在",
+  "reviewPassed": false,
+  "findings": {},
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
