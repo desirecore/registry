@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "entryId": "jianying-draft-mcp",
+  "listedVersion": "0.8.118",
+  "observedVersion": "0.8.120",
+  "metadataUrl": "https://registry.npmjs.org/@capcut/jianying-mcp/latest",
+  "reason": "声明的许可证据文件不存在",
+  "reviewPassed": false,
+  "findings": {},
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
