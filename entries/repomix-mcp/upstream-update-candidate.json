@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "entryId": "repomix-mcp",
+  "listedVersion": "1.19.0",
+  "observedVersion": "1.20.0",
+  "metadataUrl": "https://registry.npmjs.org/repomix/latest",
+  "reason": "声明的许可证据无法唯一绑定已核验制品，需分别核对 Registry 附件与旧包、新包证据",
+  "reviewPassed": false,
+  "findings": {
+    "registryAttachments": {
+      "revision": "bc55610fef30f1aca7f6ef861c52b4020008d1c0",
+      "declaredPaths": {
+        "LICENSE": {
+          "path": "entries/repomix-mcp/LICENSE",
+          "status": "present",
+          "sha256": "7a2200260d2e6a8d1137dfc85877d44029055863013123743ef56d625b4fb095"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "path": "entries/repomix-mcp/THIRD_PARTY_NOTICES.md",
+          "status": "present",
+          "sha256": "c2f34a873d3d73773bed5937168ee4a3ad0e87396d91dc6816199331fc631e21"
+        }
+      }
+    },
+    "previousArtifact": {
+      "version": "1.19.0",
+      "sha256": "e5504ac6a3e1729b27b78efa8e7f15c468bda64c5aad533566666e3d95ccc064",
+      "declaredPaths": {
+        "LICENSE": {
+          "status": "recognized",
+          "matchCount": 1,
+          "matches": [
+            {
+              "path": "LICENSE",
+              "sha256": "7a2200260d2e6a8d1137dfc85877d44029055863013123743ef56d625b4fb095"
+            }
+          ]
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "status": "absent",
+          "matches": []
+        }
+      },
+      "recognizedEvidenceCount": 1,
+      "recognizedEvidence": {
+        "LICENSE": "7a2200260d2e6a8d1137dfc85877d44029055863013123743ef56d625b4fb095"
+      }
+    },
+    "candidateArtifact": {
+      "version": "1.20.0",
+      "sha256": "9785195b069db16c3783b7ad9f44d968c0897573bf6abdd9e3d158ca1a8dcf33",
+      "declaredPaths": {
+        "LICENSE": {
+          "status": "recognized",
+          "matchCount": 1,
+          "matches": [
+            {
+              "path": "LICENSE",
+              "sha256": "7a2200260d2e6a8d1137dfc85877d44029055863013123743ef56d625b4fb095"
+            }
+          ]
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "status": "absent",
+          "matches": []
+        }
+      },
+      "recognizedEvidenceCount": 1,
+      "recognizedEvidence": {
+        "LICENSE": "7a2200260d2e6a8d1137dfc85877d44029055863013123743ef56d625b4fb095"
+      }
+    }
+  },
+  "note": "仅候选说明，不修改当前 manifest、sidecar、审核结论或安装状态。"
+}
